@@ -1,4 +1,5 @@
 #pragma once
+
 class AbstractFile {
 public:
     virtual void read()=0;
