@@ -1,0 +1,44 @@
+#include "mockos/ImageFile.h"
+#include <iostream>
+#include <ostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+ImageFile::ImageFile(string name): fileName(name),size('0') {
+}
+
+unsigned int ImageFile::getSize() {
+    return content.size();
+}
+
+string ImageFile:: getName() {
+    return fileName;
+}
+int ImageFile::write(std::vector<char> input) {
+    int vectorSize = input[input.size()-1] - '0';
+    if (input.size() != vectorSize*vectorSize + 1) {
+        input.clear();
+        content.clear();
+        size = '0';
+        return 2;
+    }
+    for (char & element : input) {
+        content.push_back(element);
+    }
+    size = input[input.size()-1];
+    return 0;
+}
+
+int ImageFile::append(vector<char> content) {
+    return 1;
+}
+void ImageFile::read() {
+    int size_ = size - '0';
+    for (int i = 0; i < size_; i++) {
+        for (int j = 0; j < size_; j++) {
+            cout<<content[i*size_+j];
+        }
+        cout<<endl;
+    }
+}
