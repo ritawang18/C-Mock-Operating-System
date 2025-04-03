@@ -23,9 +23,17 @@ int ImageFile::write(std::vector<char> input) {
         size = '0';
         return 2;
     }
-    for (char & element : input) {
-        content.push_back(element);
+
+    for (int i = 0; i < input.size() - 1; i++) {
+        if (input[i] != ' ' && input[i] != 'X') {
+            input.clear();
+            content.clear();
+            size = '0';
+            return -1;
+        }
+        content.push_back(input[i]);
     }
+
     size = input[input.size()-1];
     return 0;
 }
