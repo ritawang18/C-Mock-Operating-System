@@ -24,22 +24,6 @@ int SimpleFileSystem::addFile(std::string name, AbstractFile * file) {
 
 
 
-int SimpleFileSystem::createFile(std::string name) {
-    for (auto & element: files) {
-        if (element.first == name) {
-            return 4;
-        }
-    }
-    if (name.substr(name.length()-4, 4) == ".txt") {
-        addFile(name, new TextFile(name));
-        return 0;
-    }
-    else if (name.substr(name.length()-4, 4) == ".img") {
-        addFile(name, new ImageFile(name));
-        return 0;
-    }
-    return 5;
-}
 
 int SimpleFileSystem::deleteFile(std::string name) {
     bool notExists = true;
