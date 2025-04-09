@@ -14,7 +14,8 @@ public:
     std::string getName() override;
     int write(std::vector<char>) override;
     int append(std::vector<char>) override;
-    void read() override;
+    std::vector<char> read() override;
+    void accept(AbstractFileVisitor*);
 
 };
 

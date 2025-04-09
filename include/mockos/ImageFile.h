@@ -15,5 +15,6 @@ public:
     std::string getName();
     int write(std::vector<char>);
     int append(std::vector<char> content);
-    void read();
+    std::vector<char> read();
+    void accept(AbstractFileVisitor*);
 };
