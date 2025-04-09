@@ -28,10 +28,11 @@ int TextFile::append(std::vector<char> add) {
     return 0;
 }
 
-void TextFile::read() {
-    for (auto & element :content) {
-        cout<<element;
-    }
-    cout<<endl;
+vector<char> TextFile::read() {
+    return content;
+}
+
+void TextFile::accept(AbstractFileVisitor* visitor) {
+    visitor->visit_TextFile(this);
 }
 

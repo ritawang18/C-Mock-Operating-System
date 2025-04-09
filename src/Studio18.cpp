@@ -9,7 +9,6 @@ using namespace std;
 int main()
 {
     AbstractFileSystem * system = new SimpleFileSystem();
-
     AbstractFileFactory * factory = new SimpleFileFactory();
 
 

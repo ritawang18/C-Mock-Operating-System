@@ -41,12 +41,10 @@ int ImageFile::write(std::vector<char> input) {
 int ImageFile::append(vector<char> content) {
     return 1;
 }
-void ImageFile::read() {
-    int size_ = size - '0';
-    for (int i = 0; i < size_; i++) {
-        for (int j = 0; j < size_; j++) {
-            cout<<content[i*size_+j];
-        }
-        cout<<endl;
-    }
+vector<char> ImageFile::read() {
+    return content;
+}
+
+void ImageFile::accept(AbstractFileVisitor* visitor) {
+    visitor->visit_ImageFile(this);
 }
