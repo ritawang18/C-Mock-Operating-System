@@ -2,6 +2,9 @@
 #include "mockos/SimpleFileSystem.h"
 #include "mockos/AbstractFile.h"
 #include <vector>
+
+#include "mockos/BasicDisplayVisitor.h"
+#include "mockos/ImageFile.h"
 using namespace std;
 
 int main() {
@@ -24,8 +27,16 @@ int main() {
     file->write(lol);
 
     for (auto element : file->read()) {
-        cout << element << endl;
+        cout << element;
     }
+
+    AbstractFileVisitor *  vistor = new BasicDisplayVisitor();
+
+    ImageFile imgFileTest = new ImageFile(file);
+
+    vistor->visit_ImageFile(&imgFileTest);
+
+
 
 
 

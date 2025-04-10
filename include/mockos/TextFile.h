@@ -15,7 +15,7 @@ public:
     int write(std::vector<char>) override;
     int append(std::vector<char>) override;
     std::vector<char> read() override;
-    void accept(AbstractFileVisitor*);
+    void accept(AbstractFileVisitor*) override;
 
 };
 

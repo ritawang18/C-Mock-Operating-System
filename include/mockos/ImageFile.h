@@ -11,10 +11,10 @@ private:
     char size;
 public:
     ImageFile(std::string name);
-    unsigned int getSize();
-    std::string getName();
-    int write(std::vector<char>);
-    int append(std::vector<char> content);
-    std::vector<char> read();
-    void accept(AbstractFileVisitor*);
+    unsigned int getSize() override;
+    std::string getName() override;
+    int write(std::vector<char>) override;
+    int append(std::vector<char> content) override;
+    std::vector<char> read() override;
+    void accept(AbstractFileVisitor*) override;
 };

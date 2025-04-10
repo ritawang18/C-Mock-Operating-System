@@ -1,6 +1,7 @@
 #include "mockos/BasicDisplayVisitor.h"
 #include <iostream>
 #include "mockos/ImageFile.h"
+#include "mockos/TextFile.h"
 
 using namespace std;
 
@@ -13,10 +14,13 @@ void BasicDisplayVisitor::visit_TextFile(TextFile* file) {
 }
 
 void BasicDisplayVisitor::visit_ImageFile(ImageFile* file) {
-    int size_ = file->read()[file->read().size() - 1] - '0';
-    for (int i = 0; i < size_; i++) {
-        for (int j = 0; j < size_; j++) {
-            cout<<file->read()[i*size_+j];
+    vector<char> contents = file->read();
+    int size = contents.back() - '0';
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
+            char c = contents[i*size+j];
+
+            cout<<c;
         }
         cout<<endl;
     }
