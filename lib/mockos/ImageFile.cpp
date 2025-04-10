@@ -12,6 +12,10 @@ unsigned int ImageFile::getSize() {
     return content.size();
 }
 
+int ImageFile::getImageSize() {
+    return size;
+}
+
 string ImageFile:: getName() {
     return fileName;
 }

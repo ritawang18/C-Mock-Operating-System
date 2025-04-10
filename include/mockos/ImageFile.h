@@ -12,6 +12,7 @@ private:
 public:
     ImageFile(std::string name);
     unsigned int getSize() override;
+    int getImageSize();
     std::string getName() override;
     int write(std::vector<char>) override;
     int append(std::vector<char> content) override;
