@@ -1,0 +1,23 @@
+#pragma once
+
+#include <iostream>
+#include <map>
+#include "AbstractFileFactory.h"
+#include "AbstractFileSystem.h"
+#include "AbstractCommand.h"
+
+class CommandPrompt {
+public:
+    CommandPrompt();
+    void setFileSystem(AbstractFileSystem*);
+    void setFileFactory(AbstractFileFactory*);
+    int addCommand(std::string, AbstractCommand*);
+    int run();
+protected:
+    void listCommands();
+    std::string prompt();
+private:
+    std::map<std::string, AbstractCommand *> commands;
+    AbstractFileSystem * system;
+    AbstractFileFactory * factory;
+};
