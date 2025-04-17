@@ -1,6 +1,7 @@
 
 #include <iostream>
 #include "mockos/TouchCommand.h"
+#include "mockos/enum.h"
 
 using namespace std;
 
@@ -14,13 +15,13 @@ int TouchCommand::execute(std::string name) {
         if (returnValue != 0 ) {
             delete file;
             cout<<"File unable to be added to system"<<endl;
-            return -77;
+            return file_addtosystem_failed;
         }
         return 0;
     }
     else {
         cout<<"File unable to be created."<<endl;
-        return -66;
+        return file_creation_failed;
     }
 
 }

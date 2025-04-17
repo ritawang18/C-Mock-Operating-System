@@ -1,5 +1,5 @@
 #include "mockos/CommandPrompt.h"
-
+#include "mockos/enum.h"
 #include <iostream>
 #include <sstream>
 using namespace std;
@@ -21,7 +21,7 @@ int CommandPrompt::addCommand(std::string name, AbstractCommand* newcommand) {
     if (commands.insert(make_pair(name, newcommand)).second) { //checks for duplicity
         return 0;
     }
-    return -3;
+    return command_exist;
 }
 
 void CommandPrompt::listCommands() {
@@ -43,7 +43,7 @@ int CommandPrompt::run() {
         string input = this->prompt();
         cout<<input<<endl;
         if (input == "q") {
-            return -7;
+            return quit;
         }
         else if (input == "help") {
             this->listCommands();

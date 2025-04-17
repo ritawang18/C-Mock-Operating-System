@@ -1,0 +1,19 @@
+//
+// Created by Rita王译萱 on 4/16/25.
+// This is the file that holds all the enum values for studio 16-21
+//
+
+#ifndef ENUM_H
+#define ENUM_H
+
+#pragma once
+
+enum Command_Prompt{
+    quit=-7,
+    command_exist=-3,
+};
+enum Touch_Command{
+    file_addtosystem_failed=-77,
+    file_creation_failed=-66,
+};
+#endif //ENUM_H

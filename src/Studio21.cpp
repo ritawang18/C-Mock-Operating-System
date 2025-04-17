@@ -13,6 +13,7 @@ int main() {
     AbstractFileSystem* sfs = new SimpleFileSystem();
     AbstractFileFactory* sff = new SimpleFileFactory();
     CommandPrompt* cp = new CommandPrompt;
+    //configure the CommandPrompt class with the filesystem and filefactory
     cp->setFileSystem(sfs);
     cp->setFileFactory(sff);
 
