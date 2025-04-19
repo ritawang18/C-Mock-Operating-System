@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <iostream>
+#include <set>
 
 class AbstractFileSystem {
 public:
@@ -11,4 +12,5 @@ public:
     virtual AbstractFile * openFile(std::string)=0;
     virtual int closeFile(AbstractFile *)=0;
     virtual ~AbstractFileSystem() = default;
+    virtual std::set<std::string> getFileNames();
 };

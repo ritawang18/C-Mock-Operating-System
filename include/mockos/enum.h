@@ -16,4 +16,8 @@ enum Touch_Command{
     file_addtosystem_failed=-77,
     file_creation_failed=-66,
 };
+
+enum Simple_File_Factory {
+    expected_name_length=4,
+};
 #endif //ENUM_H

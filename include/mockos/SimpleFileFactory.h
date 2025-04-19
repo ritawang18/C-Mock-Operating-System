@@ -1,7 +1,7 @@
 #pragma once
 
 #include "AbstractFileFactory.h"
-
+#include "enum.h"
 
 class SimpleFileFactory: public AbstractFileFactory
 {

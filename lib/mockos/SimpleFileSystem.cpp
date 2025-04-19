@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <iostream>
+#include <set>
 
 #include "mockos/ImageFile.h"
 #include "mockos/TextFile.h"
@@ -82,5 +83,13 @@ int SimpleFileSystem::closeFile(AbstractFile * file) {
         }
     }
     return 6;
+}
+
+set<std::string> SimpleFileSystem::getFileNames() {
+    set<std::string> fileNames;
+    for (auto names: files) {
+        fileNames.insert(names.first);
+    }
+    return fileNames;
 }
 
