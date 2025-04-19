@@ -1,6 +1,9 @@
 #include "mockos/LSCommand.h"
 #include <iomanip>
 
+#include "mockos/MetadataDisplayVisitor.h"
+#include "mockos/enum.h"
+
 using namespace std;
 
 int LSCommand::execute(std::string input) {
@@ -17,15 +20,18 @@ int LSCommand::execute(std::string input) {
     }
     else if (input == "-m") {
 
+        MetadataDisplayVisitor visitor;
         auto file_set = system->getFileNames();
         for (auto file_name : file_set) {
-            systemfiles[file_name]
-            cout<<file<< <<endl;
-            cout<<endl;
+            AbstractFile * file = system->openFile(file_name);
+            if (file != nullptr) {
+                file->accept(&visitor);
+                system->closeFile(file);
+            }
         }
     }
     else {
         cout<<"Invalid Command Input"<<endl;
-        return -1;
+        return Invalid_ls_command;
     }
 }

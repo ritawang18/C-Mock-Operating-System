@@ -33,7 +33,7 @@ TEST(textFile,constructor){
     cout.rdbuf(ss_out.rdbuf());
 
     std::string fileName = "FileName.txt";
-    unsigned int fileSize = 0;
+    unsigned int fileSize = 0;/**/
     TextFile t(fileName);
     ASSERT_EQ(fileName, t.getName());
     ASSERT_EQ(fileSize, t.getSize());

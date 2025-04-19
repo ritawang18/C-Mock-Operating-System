@@ -8,6 +8,9 @@
 
 #pragma once
 
+enum success {
+    success=0,
+};
 enum Command_Prompt{
     quit=-7,
     command_exist=-3,
@@ -19,5 +22,14 @@ enum Touch_Command{
 
 enum Simple_File_Factory {
     expected_name_length=4,
+};
+
+enum LS_Command {
+    Invalid_ls_command=100,
+};
+
+enum Removed_Command {
+    specify_file_removed=101,
+    deletion_failed=102,
 };
 #endif //ENUM_H

@@ -6,6 +6,7 @@
 #include "mockos/SimpleFileFactory.h"
 #include "mockos/SimpleFileSystem.h"
 #include "mockos/TouchCommand.h"
+#include "mockos/LSCommand.h"
 
 using namespace std;
 
@@ -19,7 +20,10 @@ int main() {
 
 
     AbstractCommand * ct = new TouchCommand(sfs, sff);
+    AbstractCommand * another = new LSCommand(sfs);
+
     cp->addCommand("touch", ct);
+    cp->addCommand("ls", another);
     cp->run();
 
 

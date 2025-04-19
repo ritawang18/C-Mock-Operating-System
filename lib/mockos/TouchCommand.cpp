@@ -2,28 +2,48 @@
 #include <iostream>
 #include "mockos/TouchCommand.h"
 #include "mockos/enum.h"
+#include <sstream>
+
+#include "mockos/PasswordProxy.h"
 
 using namespace std;
 
 TouchCommand::TouchCommand(AbstractFileSystem * newsystem, AbstractFileFactory * newfactory): system(newsystem), factory(newfactory) {}
 
 
-int TouchCommand::execute(std::string name) {
+int TouchCommand::execute(std::string input) {
+    istringstream iss(input);
+    string name;
+    string command;
+    iss>>name;
+    iss>>command;
+
     AbstractFile* file = factory->createFile(name);
-    if (file != nullptr) {
-        int returnValue = system->addFile(name, file);
-        if (returnValue != 0 ) {
-            delete file;
-            cout<<"File unable to be added to system"<<endl;
-            return file_addtosystem_failed;
+    if (command != "-p") {
+        if (file != nullptr) {
+            int returnValue = system->addFile(name, file);
+            if (returnValue != 0 ) {
+                delete file;
+                cout<<"File unable to be added to system"<<endl;
+                return file_addtosystem_failed;
+            }
+            return 0;
         }
-        return 0;
     }
+    /*
     else {
         cout<<"File unable to be created."<<endl;
         return file_creation_failed;
     }
+    */ //probably not neccesary but here incase we need it again...
+    else if (command == "-p") {
+        cout<<"What is the password?"<<endl;
+        string pwd;
+        cin>>pwd;
+        PasswordProxy proxy(file,pwd); //MIGHT THROW ERROR BC DEREFERENCING DELETED OBJECT
+        system->addFile(name, &proxy);
 
+    }
 }
 
 void TouchCommand::displayInfo() {
