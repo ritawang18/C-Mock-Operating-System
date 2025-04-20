@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <string>
 #include "AbstractFileVisitor.h"
 
 
@@ -12,6 +13,7 @@ public:
     virtual unsigned int getSize()=0;
     virtual std::string getName()=0;
     virtual ~AbstractFile()=default;
+    virtual AbstractFile* clone(std::string name)=0;
     virtual void accept(AbstractFileVisitor *)=0;
 
 };

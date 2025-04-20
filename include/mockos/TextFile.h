@@ -16,6 +16,7 @@ public:
     int append(std::vector<char>) override;
     std::vector<char> read() override;
     void accept(AbstractFileVisitor*) override;
+    AbstractFile* clone(std::string name) override;
 
 };
 

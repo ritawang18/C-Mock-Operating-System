@@ -48,3 +48,9 @@ vector<char> ImageFile::read() {
 void ImageFile::accept(AbstractFileVisitor* visitor) {
     visitor->visit_ImageFile(this);
 }
+
+AbstractFile *AbstractFile::clone(string name) {
+    AbstractFile *file = new ImageFile(name);
+    file->write(this->read());
+    return file;
+}

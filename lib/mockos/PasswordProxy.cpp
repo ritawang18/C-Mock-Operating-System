@@ -55,3 +55,15 @@ void PasswordProxy::accept(AbstractFileVisitor * visitor) {
         return file_pointer->accept(visitor);
     }
 }
+
+PasswordProxy::~PasswordProxy() {
+    delete file_pointer;
+}
+
+AbstractFile* PasswordProxy:: clone(std::string name) {
+   if (this->checkPassword(this->passwordPrompt())) {
+       AbstractFile * clone=file_pointer->clone(name);
+       PasswordProxy * newproxy=new PasswordProxy(clone, this->passwordPrompt());
+       return newproxy;
+   }
+};

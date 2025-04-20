@@ -36,4 +36,9 @@ enum Removed_Command {
 enum Cat_Command {
     command_not_exist = 293,
 };
+
+enum Copy_command {
+    no_copy_file_name=103,
+    file_extension_not_valid=104,
+};
 #endif //ENUM_H

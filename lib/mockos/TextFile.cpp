@@ -36,3 +36,8 @@ void TextFile::accept(AbstractFileVisitor* visitor) {
     visitor->visit_TextFile(this);
 }
 
+AbstractFile *AbstractFile::clone(string name) {
+    AbstractFile *file = new TextFile(name);
+    file->write(this->read());
+    return file;
+}
