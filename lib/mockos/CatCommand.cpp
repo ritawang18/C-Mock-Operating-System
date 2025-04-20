@@ -18,15 +18,69 @@ int CatCommand::execute(std::string input) {
     iss>>name;
     iss>>command;
 
-    if (command != "-a") {
+    if (command == "-a") {
         AbstractFile * file = system->openFile(name);
+
         //display the file bytes
+        for (auto character: file->read()) {
+            cout<<character;
+        }
+        cout<<endl;
+
+
+        vector<char> newdata;
         cout<<"input data to be appended to the file. Enter :wq to save and quit, enter :q to quit without saving"<<endl;
         string data;
-        cin >> data;
-        //convert data to vector<char?
-        file->append(data);
+        while (true) {
+            getline(cin, data);
+            if (data == ":wq" || data == ":q") {
+                break;
+            }
+            for (auto character: data) {
+                newdata.push_back(character);
+            }
+            newdata.push_back('\n');
+        }
+        if (data == ":wq") {
+            file->append(newdata);
+            system->closeFile(file);
+            return success;
+        }
+        if (data == ":q") {
+            system->closeFile(file);
+            return success;
+        }
+    }
 
+    else if (command.empty()) {
+        AbstractFile * file = system->openFile(name);
+
+        vector<char> newdata; //so idk if this is gonna be a problem if it like destroys itself...
+        cout<<"input data to be appended to the file. Enter :wq to save and quit, enter :q to quit without saving"<<endl;
+        string data;
+        while (true) {
+            getline(cin, data);
+            if (data == ":wq" || data == ":q") {
+                break;
+            }
+            for (auto character: data) {
+                newdata.push_back(character);
+            }
+            newdata.push_back('\n');
+        }
+        if (data == ":wq") {
+            file->write(newdata);
+            system->closeFile(file);
+            return success;
+        }
+        if (data == ":q") {
+            system->closeFile(file);
+            return success;
+        }
+    }
+
+    else {
+        return command_not_exist;
     }
     /*
     else {
@@ -37,5 +91,5 @@ int CatCommand::execute(std::string input) {
 }
 
 void CatCommand::displayInfo() {
-    cout<< "touch creates a file, touch can be invoked with the command: touch <filename>"<<endl;
+    cout<< "cat allows you to append to or overwrite a file, Usage: cat <filename> [-a]"<<endl;
 }

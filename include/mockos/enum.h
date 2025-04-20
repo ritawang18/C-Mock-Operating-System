@@ -32,4 +32,8 @@ enum Removed_Command {
     specify_file_removed=101,
     deletion_failed=102,
 };
+
+enum Cat_Command {
+    command_not_exist = 293,
+};
 #endif //ENUM_H
