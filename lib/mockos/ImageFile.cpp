@@ -49,8 +49,8 @@ void ImageFile::accept(AbstractFileVisitor* visitor) {
     visitor->visit_ImageFile(this);
 }
 
-AbstractFile *AbstractFile::clone(string name) {
+AbstractFile * ImageFile::clone(string name) {
     AbstractFile *file = new ImageFile(name);
-    file->write(this->read());
+    file->write(this->read()); //this might break because we haven't set the size thing
     return file;
 }

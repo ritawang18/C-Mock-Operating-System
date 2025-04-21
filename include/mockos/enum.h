@@ -18,6 +18,7 @@ enum Command_Prompt{
 enum Touch_Command{
     file_addtosystem_failed=-77,
     file_creation_failed=-66,
+    this_command_not_exist = -55,
 };
 
 enum Simple_File_Factory {
@@ -40,5 +41,6 @@ enum Cat_Command {
 enum Copy_command {
     no_copy_file_name=103,
     file_extension_not_valid=104,
+    copy_not_created=105,
 };
 #endif //ENUM_H

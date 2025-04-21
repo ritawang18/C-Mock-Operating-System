@@ -17,7 +17,7 @@ public:
     unsigned int getSize();
     std::string getName();
     void accept(AbstractFileVisitor *);
-    AbstractFile* clone(std::string name) override;
+    AbstractFile* clone(std::string name);
     ~PasswordProxy();
 
 protected:

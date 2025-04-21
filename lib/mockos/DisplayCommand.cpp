@@ -44,5 +44,5 @@ int DisplayCommand::execute(std::string input) {
 }
 
 void DisplayCommand::displayInfo() {
-    cout<< "Display allows you to dislay the file in the formmatted or unformatted way, Usage: ds <filename> [-d]"<<endl;
+    cout<< "Display allows you to display the file in the formatted or unformatted way, Usage: ds <filename> [-d]"<<endl;
 }

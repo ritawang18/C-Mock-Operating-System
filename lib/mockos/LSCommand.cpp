@@ -6,6 +6,9 @@
 
 using namespace std;
 
+LSCommand::LSCommand(AbstractFileSystem * fs): system(fs) {
+}
+
 int LSCommand::execute(std::string input) {
     if (input == "") {
         auto file_set = system->getFileNames();
@@ -34,4 +37,8 @@ int LSCommand::execute(std::string input) {
         cout<<"Invalid Command Input"<<endl;
         return Invalid_ls_command;
     }
+}
+
+void LSCommand::displayInfo() {
+    cout<< "ls allows you to see the contents of the current directory"<<endl;
 }

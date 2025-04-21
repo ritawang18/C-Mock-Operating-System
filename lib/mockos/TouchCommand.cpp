@@ -19,15 +19,15 @@ int TouchCommand::execute(std::string input) {
     iss>>command;
 
     AbstractFile* file = factory->createFile(name);
-    if (command != "-p") {
+    if (command.empty()) {
         if (file != nullptr) {
             int returnValue = system->addFile(name, file);
-            if (returnValue != 0 ) {
+            if (returnValue != success ) {
                 delete file;
                 cout<<"File unable to be added to system"<<endl;
                 return file_addtosystem_failed;
             }
-            return 0;
+            return success;
         }
     }
     /*
@@ -42,7 +42,10 @@ int TouchCommand::execute(std::string input) {
         cin>>pwd;
         PasswordProxy proxy(file,pwd); //MIGHT THROW ERROR BC DEREFERENCING DELETED OBJECT
         system->addFile(name, &proxy);
-
+        return success;
+    }
+    else {
+        return this_command_not_exist;
     }
 }
 
