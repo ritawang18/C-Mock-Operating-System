@@ -42,5 +42,6 @@ enum Copy_command {
     no_copy_file_name=103,
     file_extension_not_valid=104,
     copy_not_created=105,
+    file_not_found=106,
 };
 #endif //ENUM_H

@@ -18,13 +18,19 @@ int CopyCommand::execute(std::string input) {
     iss>>name;
     iss>>copyname;
 
-    AbstractFile* file = factory->createFile(name);
     //check the extension
     if (copyname.empty()) {
         cout<<"Please enter a valid name of the file to copy to "<<endl;
         return no_copy_file_name;
     }
-    else if (!copyname.empty()) {
+
+    //get the file pointer of the file to copy from
+    AbstractFile* file = system->openFile(name);
+
+    if (file == nullptr) {
+        cout<<"The file to copy from is not found or is already opened"<<endl;
+        return file_not_found;
+    }
         //use factory to create a file with the same extension
         //get the extension of the file name to copy from
         if (name.substr(name.length()-4, expected_name_length)==".txt"){
@@ -32,9 +38,12 @@ int CopyCommand::execute(std::string input) {
             //call clone to clone to the new file/proxy
             AbstractFile* newfile=file->clone(copyname);
 
-            if (newfile != nullptr) {
+            //copy not created when the newfile is a nulllptr?
+            if (newfile == nullptr) {
                 return copy_not_created;
             }
+
+            //check if the file is password projected. If so, clone the file's passwordproxy
 
             system->addFile(copyname,newfile);
             return success;
@@ -44,17 +53,18 @@ int CopyCommand::execute(std::string input) {
             //call clone to clone to the new file/proxy
             AbstractFile* newfile=file->clone(copyname);
 
-            if (newfile != nullptr) {
+            //copy not created when the newfile is a nulllptr?
+            if (newfile == nullptr) {
                 return copy_not_created;
             }
+
 
             //add the new file to the system
             system->addFile(copyname,newfile);
         } else {
-            cout<<"Please enter a valid name of the file to copy to with a valid extension "<<endl;
+            cout<<"Please enter a valid name of the file to copy from with a valid extension "<<endl;
             return file_extension_not_valid;
         }
-    }
 }
 
 void CopyCommand::displayInfo() {
