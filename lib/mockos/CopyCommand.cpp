@@ -43,7 +43,7 @@ int CopyCommand::execute(std::string input) {
                 return copy_not_created;
             }
 
-            //check if the file is password projected. If so, clone the file's passwordproxy
+            //check if the file is password projected. If so, clone the file's passwordProxy
 
             system->addFile(copyname,newfile);
             return success;

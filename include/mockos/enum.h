@@ -11,9 +11,16 @@
 enum success {
     success=0,
 };
+enum file_system {
+    null_file_pointer=3,
+    file_already_exist_in_system=4,
+};
 enum Command_Prompt{
     quit=-7,
     command_exist=-3,
+    file_notin_system=7,
+    file_is_open=8,
+    file_wasnot_open=6,
 };
 enum Touch_Command{
     file_addtosystem_failed=-77,
@@ -44,4 +51,5 @@ enum Copy_command {
     copy_not_created=105,
     file_not_found=106,
 };
+
 #endif //ENUM_H

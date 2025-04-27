@@ -10,7 +10,7 @@ AbstractFile* SimpleFileFactory::createFile(std::string name) {
 
     AbstractFile * file = nullptr;
 
-    if (name.length() <= expected_name_length) { //probably need to enum this file...
+    if (name.length() <= expected_name_length) {
         return file;
     }
 

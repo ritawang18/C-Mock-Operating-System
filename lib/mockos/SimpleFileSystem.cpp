@@ -1,4 +1,5 @@
 #include "mockos/SimpleFileSystem.h"
+#include "mockos/enum.h"
 #include <string>
 #include <vector>
 #include <iostream>
@@ -12,11 +13,11 @@ using namespace std;
 
 int SimpleFileSystem::addFile(std::string name, AbstractFile * file) {
     if (file == nullptr) {
-        return 3;
+        return null_file_pointer;
     }
     for (auto & element: files) {
         if (element.first == name) {
-            return 4;
+            return file_already_exist_in_system;
         }
     }
     files.insert(make_pair(name,file));
@@ -34,7 +35,7 @@ int SimpleFileSystem::deleteFile(std::string name) {
         }
     }
     if (notExists) {
-        return 7;
+        return file_notin_system;
     }
 
     bool open = false;
@@ -45,13 +46,13 @@ int SimpleFileSystem::deleteFile(std::string name) {
     }
 
     if (open) {
-        return 8;
+        return file_is_open;
     }
 
     delete files[name];
     files.erase(name);
 
-    return 0;
+    return success;
 }
 
 AbstractFile * SimpleFileSystem::openFile(std::string name) {
@@ -79,10 +80,10 @@ int SimpleFileSystem::closeFile(AbstractFile * file) {
     for (auto & element : openFiles) {
         if (element == file) {
             openFiles.erase(file);
-            return 0;
+            return success;
         }
     }
-    return 6;
+    return file_wasnot_open;
 }
 
 set<std::string> SimpleFileSystem::getFileNames() {
