@@ -3,6 +3,7 @@
 
 #include "mockos/MetadataDisplayVisitor.h"
 #include "mockos/enum.h"
+#include <sstream>
 
 using namespace std;
 
@@ -10,6 +11,7 @@ LSCommand::LSCommand(AbstractFileSystem * fs): system(fs) {
 }
 
 int LSCommand::execute(std::string input) {
+
     if (input == "") {
         auto file_set = system->getFileNames();
         int counter = 0;
@@ -20,6 +22,7 @@ int LSCommand::execute(std::string input) {
             }
             counter++;
         }
+        return success;
     }
     else if (input == "-m") {
 
@@ -32,6 +35,7 @@ int LSCommand::execute(std::string input) {
                 system->closeFile(file);
             }
         }
+        return success;
     }
     else {
         cout<<"Invalid Command Input"<<endl;

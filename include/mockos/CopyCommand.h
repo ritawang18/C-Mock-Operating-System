@@ -6,11 +6,10 @@
 
 class CopyCommand : public AbstractCommand{
 public:
-    CopyCommand(AbstractFileSystem *, AbstractFileFactory *);
+    CopyCommand(AbstractFileSystem *);
     int execute(std::string) override;
     void displayInfo() override;
 
 private:
     AbstractFileSystem * system;
-    AbstractFileFactory * factory;
 };

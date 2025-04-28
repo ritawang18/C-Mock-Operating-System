@@ -5,6 +5,10 @@
 
 using namespace std;
 
+RemoveCommand::RemoveCommand(AbstractFileSystem * system):system(system) {
+
+}
+
 int RemoveCommand::execute(std::string input) {
     if (input == "") {
         cout<<"Specify file to be removed or do \"help rm\" for more information"<<endl;
@@ -18,4 +22,8 @@ int RemoveCommand::execute(std::string input) {
         }
         return success;
     }
+}
+
+void RemoveCommand::displayInfo() {
+    cout<< "Remove command removes the file from the file system"<<endl;
 }

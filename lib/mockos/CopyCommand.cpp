@@ -8,7 +8,7 @@
 
 using namespace std;
 
-CopyCommand::CopyCommand(AbstractFileSystem * newsystem, AbstractFileFactory * newfactory): system(newsystem), factory(newfactory) {}
+CopyCommand::CopyCommand(AbstractFileSystem * newsystem): system(newsystem){}
 
 
 int CopyCommand::execute(std::string input) {

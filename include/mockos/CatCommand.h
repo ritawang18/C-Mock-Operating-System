@@ -6,7 +6,7 @@
 
 class CatCommand : public AbstractCommand{
 public:
-    CatCommand(AbstractFileSystem *, AbstractFileFactory *);
+    CatCommand(AbstractFileSystem *);
     int execute(std::string) override;
     void displayInfo() override;
 

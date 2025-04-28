@@ -5,16 +5,17 @@
 #include <vector>
 
 
-class MarcoCommand : public AbstractCommand{
+class MacroCommand : public AbstractCommand{
 public:
-    MarcoCommand(std::vector<AbstractCommand> commands, AbstractParsingStrategy * strategy);
+    MacroCommand(AbstractFileSystem * system);
     int execute(std::string) override;
     void displayInfo() override;
     void addCommand(AbstractCommand *);
     void setParseStrategy(AbstractParsingStrategy *);
 
 private:
-    std::vector<AbstractCommand> commands;
+    std::vector<AbstractCommand *> commands;
     AbstractParsingStrategy * strategy;
+    AbstractFileSystem * system;
     //AbstractFileSystem * system;
 };

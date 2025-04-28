@@ -6,11 +6,10 @@
 
 class DisplayCommand : public AbstractCommand{
 public:
-     DisplayCommand(AbstractFileSystem *, AbstractFileFactory *);
+     DisplayCommand(AbstractFileSystem *);
     int execute(std::string) override;
     void displayInfo() override;
 
 private:
     AbstractFileSystem * system;
-    AbstractFileFactory * factory;
 };

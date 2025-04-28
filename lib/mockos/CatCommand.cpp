@@ -8,7 +8,9 @@
 
 using namespace std;
 
-CatCommand::CatCommand(AbstractFileSystem * newsystem, AbstractFileFactory * newfactory): system(newsystem), factory(newfactory) {}
+CatCommand::CatCommand(AbstractFileSystem * newsystem): system(newsystem) {
+
+}
 
 
 int CatCommand::execute(std::string input) {

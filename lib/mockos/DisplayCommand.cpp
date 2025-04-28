@@ -8,7 +8,7 @@
 
 using namespace std;
 
-DisplayCommand::DisplayCommand(AbstractFileSystem * newsystem, AbstractFileFactory * newfactory): system(newsystem), factory(newfactory) {}
+DisplayCommand::DisplayCommand(AbstractFileSystem * newsystem): system(newsystem) {}
 
 
 int DisplayCommand::execute(std::string input) {

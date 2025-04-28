@@ -61,9 +61,9 @@ int CommandPrompt::run() {
                 for (auto aCommand: commands) {
                     if (aCommand.first == input) {
                         int returnValue = aCommand.second->execute("");
-                        if (returnValue != 0) {
+                        commandFound = true;
+                        if (returnValue != success) {
                             cout<<"Command failed."<<endl;
-                            commandFound = true;
                         }
                     }
                 }
@@ -91,14 +91,14 @@ int CommandPrompt::run() {
                         cout<<"No such command found."<<endl;
                     }
                 }
-
-
                 else {
+                    size_t pos = input.find(' ');
+                    string remaining=input.substr(pos+1);
                     commandFound = false;
                     for (auto aCommand: commands) {
                         if (aCommand.first == first) {
-                            int returnValue = aCommand.second->execute(iss.str());
-                            if (returnValue != 0) {
+                            int returnValue = aCommand.second->execute(remaining);
+                            if (returnValue != success) {
                                 cout<<"Command failed."<<endl;
                             }
                             commandFound=true;

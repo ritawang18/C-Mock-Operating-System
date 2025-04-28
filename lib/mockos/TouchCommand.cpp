@@ -40,8 +40,8 @@ int TouchCommand::execute(std::string input) {
         cout<<"What is the password?"<<endl;
         string pwd;
         cin>>pwd;
-        PasswordProxy proxy(file,pwd); //MIGHT THROW ERROR BC DEREFERENCING DELETED OBJECT
-        system->addFile(name, &proxy);
+        PasswordProxy *proxy= new PasswordProxy(file,pwd); //MIGHT THROW ERROR BC DEREFERENCING DELETED OBJECT
+        system->addFile(name, proxy);
         return success;
     }
     else {
