@@ -52,4 +52,8 @@ enum Copy_command {
     file_not_found=106,
 };
 
+enum macro_command {
+    parse_error=107,
+};
+
 #endif //ENUM_H

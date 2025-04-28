@@ -43,9 +43,9 @@ int CopyCommand::execute(std::string input) {
                 return copy_not_created;
             }
 
-            //check if the file is password projected. If so, clone the file's passwordProxy
 
             system->addFile(copyname,newfile);
+            system->closeFile(file);
             return success;
 
         } else if (name.substr(name.length()-3, expected_name_length)==".img"){
@@ -58,9 +58,11 @@ int CopyCommand::execute(std::string input) {
                 return copy_not_created;
             }
 
-
             //add the new file to the system
             system->addFile(copyname,newfile);
+            system->closeFile(file);
+            return success;
+
         } else {
             cout<<"Please enter a valid name of the file to copy from with a valid extension "<<endl;
             return file_extension_not_valid;
