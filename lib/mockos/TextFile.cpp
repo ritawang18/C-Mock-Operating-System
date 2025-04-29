@@ -38,6 +38,7 @@ void TextFile::accept(AbstractFileVisitor* visitor) {
 
 
 AbstractFile * TextFile::clone(std::string name) {
+    name+=".txt";
     AbstractFile *file = new TextFile(name);
     file->write(this->read());
     return file;

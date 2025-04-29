@@ -31,42 +31,21 @@ int CopyCommand::execute(std::string input) {
         cout<<"The file to copy from is not found or is already opened"<<endl;
         return file_not_found;
     }
-        //use factory to create a file with the same extension
-        //get the extension of the file name to copy from
-        if (name.substr(name.length()-4, expected_name_length)==".txt"){
-            copyname+=".txt";
-            //call clone to clone to the new file/proxy
-            AbstractFile* newfile=file->clone(copyname);
+    //use factory to create a file with the same extension
+    //get the extension of the file name to copy from
+    //call clone to clone to the new file/proxy
+    AbstractFile* newfile=file->clone(copyname);
 
-            //copy not created when the newfile is a nulllptr?
-            if (newfile == nullptr) {
-                return copy_not_created;
-            }
+    //copy not created when the newfile is a nulllptr?
+    if (newfile == nullptr) {
+        system->closeFile(file);
+        return copy_not_created;
+    }
+    int result;
+    result=system->addFile(newfile->getName(),newfile);
+    system->closeFile(file);
+    return result;
 
-
-            system->addFile(copyname,newfile);
-            system->closeFile(file);
-            return success;
-
-        } else if (name.substr(name.length()-3, expected_name_length)==".img"){
-            copyname+=".img";
-            //call clone to clone to the new file/proxy
-            AbstractFile* newfile=file->clone(copyname);
-
-            //copy not created when the newfile is a nulllptr?
-            if (newfile == nullptr) {
-                return copy_not_created;
-            }
-
-            //add the new file to the system
-            system->addFile(copyname,newfile);
-            system->closeFile(file);
-            return success;
-
-        } else {
-            cout<<"Please enter a valid name of the file to copy from with a valid extension "<<endl;
-            return file_extension_not_valid;
-        }
 }
 
 void CopyCommand::displayInfo() {

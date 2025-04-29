@@ -16,12 +16,13 @@ int LSCommand::execute(std::string input) {
         auto file_set = system->getFileNames();
         int counter = 0;
         for (auto file : file_set) {
-            cout<<setw(21)<<left<<file<<endl;
-            if (counter % 2 == 0 && counter != 0) {
+            cout<<setw(21)<<left<<file;
+            if (counter % 2 == 1 ) {
                 cout<<endl;
             }
             counter++;
         }
+        cout<<endl;
         return success;
     }
     else if (input == "-m") {

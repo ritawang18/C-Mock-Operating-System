@@ -61,12 +61,7 @@ PasswordProxy::~PasswordProxy() {
 }
 
 AbstractFile* PasswordProxy:: clone(std::string name) {
-    if (this->checkPassword(this->passwordPrompt())) {
         AbstractFile * clone=file_pointer->clone(name);
-        PasswordProxy * newproxy=new PasswordProxy(clone, this->passwordPrompt());
+        PasswordProxy * newproxy=new PasswordProxy(clone, password);
         return newproxy;
-    }
-    else {
-        return nullptr;
-    }
 };

@@ -39,10 +39,9 @@ int TouchCommand::execute(std::string input) {
     else if (command == "-p") {
         cout<<"What is the password?"<<endl;
         string pwd;
-        cin>>pwd;
+        getline(cin,pwd);
         PasswordProxy *proxy= new PasswordProxy(file,pwd); //MIGHT THROW ERROR BC DEREFERENCING DELETED OBJECT
-        system->addFile(name, proxy);
-        return success;
+        return system->addFile(name, proxy);
     }
     else {
         return this_command_not_exist;

@@ -25,11 +25,13 @@ int main() {
     cp->setFileFactory(sff);
 
 
-    AbstractCommand * ct = new TouchCommand(sfs, sff);
-    AbstractCommand * another = new LSCommand(sfs);
+    AbstractCommand * touch = new TouchCommand(sfs, sff);
+    AbstractCommand * ls = new LSCommand(sfs);
+    AbstractCommand * cat = new CatCommand(sfs);
 
-    cp->addCommand("touch", ct);
-    cp->addCommand("ls", another);
+    cp->addCommand("touch", touch);
+    cp->addCommand("ls", ls);
+    cp->addCommand("cat", cat);
     cp->run();
 
 
@@ -47,7 +49,7 @@ int main() {
     std::vector<AbstractCommand *> commands1;
     AbstractCommand * display = new DisplayCommand(sfs);
     AbstractCommand * add = new CatCommand(sfs);
-    commands1.push_back(ct);
+    commands1.push_back(touch);
     commands1.push_back(add);
     commands1.push_back(display);
     AbstractCommand * combine= new MacroCommand(sfs);

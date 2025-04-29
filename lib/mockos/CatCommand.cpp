@@ -22,6 +22,9 @@ int CatCommand::execute(std::string input) {
 
     if (command == "-a") {
         AbstractFile * file = system->openFile(name);
+        if (file ==nullptr) {
+            return file_doesnot_exist;
+        }
 
         //display the file bytes
         for (auto character: file->read()) {
@@ -38,15 +41,18 @@ int CatCommand::execute(std::string input) {
             if (data == ":wq" || data == ":q") {
                 break;
             }
+            //add /n to the between each world but not at the end of the append data
+            if (data!="" && newdata.size()>0) {
+                newdata.push_back('\n');
+            }
             for (auto character: data) {
                 newdata.push_back(character);
             }
-            newdata.push_back('\n');
         }
         if (data == ":wq") {
-            file->append(newdata);
+            int result=file->append(newdata);
             system->closeFile(file);
-            return success;
+            return result;
         }
         if (data == ":q") {
             system->closeFile(file);
@@ -57,6 +63,9 @@ int CatCommand::execute(std::string input) {
     else if (command.empty()) {
         AbstractFile * file = system->openFile(name);
 
+        if (file ==nullptr) {
+            return file_doesnot_exist;
+        }
         vector<char> newdata; //so idk if this is gonna be a problem if it like destroys itself...
         cout<<"input data to be appended to the file. Enter :wq to save and quit, enter :q to quit without saving"<<endl;
         string data;
@@ -65,10 +74,13 @@ int CatCommand::execute(std::string input) {
             if (data == ":wq" || data == ":q") {
                 break;
             }
+            //add /n to the between each world but not at the end of the append data
+            if (data!="" && newdata.size()>0) {
+                newdata.push_back('\n');
+            }
             for (auto character: data) {
                 newdata.push_back(character);
             }
-            newdata.push_back('\n');
         }
         if (data == ":wq") {
             file->write(newdata);

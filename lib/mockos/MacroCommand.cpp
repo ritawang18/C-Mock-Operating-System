@@ -14,23 +14,16 @@ MacroCommand::MacroCommand(AbstractFileSystem* system): system(system) {
 }
 
 int MacroCommand::execute(std::string input) {
-    AbstractParsingStrategy * strategy = this->strategy;
     vector<string> parseresult=strategy->parse(input);
 
-    bool iferro=false;
     int result;
-    for (int i=0;i<parseresult.size();i++) {
+    for (int i=0;i<commands.size();i++) {
         result=commands[i]->execute(parseresult[i]);
         if (result!=success) {
-            iferro=true;
+            return parse_error;
         }
     }
-    if (iferro) {
-        return parse_error;
-    }else {
-        return success;
-    }
-
+    return success;
 }
 
 void MacroCommand::addCommand(AbstractCommand * command) {
