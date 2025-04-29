@@ -34,6 +34,7 @@ enum Simple_File_Factory {
 
 enum LS_Command {
     Invalid_ls_command=100,
+    line_width=21,
 };
 
 enum Removed_Command {

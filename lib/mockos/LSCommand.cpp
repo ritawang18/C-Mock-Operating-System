@@ -16,7 +16,7 @@ int LSCommand::execute(std::string input) {
         auto file_set = system->getFileNames();
         int counter = 0;
         for (auto file : file_set) {
-            cout<<setw(21)<<left<<file;
+            cout<<setw(line_width)<<left<<file;
             if (counter % 2 == 1 ) {
                 cout<<endl;
             }
