@@ -19,11 +19,11 @@ int main() {
     cp->setFileFactory(sff);
 
 
-    AbstractCommand * ct = new TouchCommand(sfs, sff);
-    AbstractCommand * another = new LSCommand(sfs);
+    AbstractCommand * touch = new TouchCommand(sfs, sff);
+    AbstractCommand * ls = new LSCommand(sfs);
 
-    cp->addCommand("touch", ct);
-    cp->addCommand("ls", another);
+    cp->addCommand("touch", touch);
+    cp->addCommand("ls", ls);
     cp->run();
 
 

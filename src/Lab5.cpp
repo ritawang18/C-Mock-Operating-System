@@ -27,10 +27,12 @@ int main() {
 
     AbstractCommand * touch = new TouchCommand(sfs, sff);
     AbstractCommand * ls = new LSCommand(sfs);
+    AbstractCommand * ds = new DisplayCommand(sfs);
     AbstractCommand * cat = new CatCommand(sfs);
 
     cp->addCommand("touch", touch);
     cp->addCommand("ls", ls);
+    cp->addCommand("ds", ds);
     cp->addCommand("cat", cat);
     cp->run();
 
