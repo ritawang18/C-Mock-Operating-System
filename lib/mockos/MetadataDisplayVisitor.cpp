@@ -18,4 +18,11 @@ void MetadataDisplayVisitor::visit_ImageFile(ImageFile* file) {
     cout<<file->getSize()<<endl;
 }
 
+void MetadataDisplayVisitor::visit_VideoFile(VideoFile* file) {
+    cout<<file->getName();
+    cout<<" video ";
+    cout<<file->getSize()<<endl;
+}
+
+
 

@@ -3,6 +3,7 @@
 #include <ostream>
 #include <string>
 #include <vector>
+#include "mockos/enum.h"
 using namespace std;
 
 ImageFile::ImageFile(string name): fileName(name),size('0') {
@@ -21,7 +22,7 @@ int ImageFile::write(std::vector<char> input) {
         input.clear();
         content.clear();
         size = '0';
-        return 2;
+        return invalid_size;
     }
 
     for (int i = 0; i < input.size() - 1; i++) {
@@ -29,17 +30,17 @@ int ImageFile::write(std::vector<char> input) {
             input.clear();
             content.clear();
             size = '0';
-            return -1;
+            return invalid_character;
         }
         content.push_back(input[i]);
     }
 
     size = input[input.size()-1];
-    return 0;
+    return success;
 }
 
 int ImageFile::append(vector<char> content) {
-    return 1;
+    return operation_not_supported;
 }
 vector<char> ImageFile::read() {
     return content;

@@ -41,7 +41,7 @@ int CatCommand::execute(std::string input) {
             if (data == ":wq" || data == ":q") {
                 break;
             }
-            //add /n to the between each world but not at the end of the append data
+            //add /n to the between each word but not at the end of the append data
             if (data!="" && newdata.size()>0) {
                 newdata.push_back('\n');
             }

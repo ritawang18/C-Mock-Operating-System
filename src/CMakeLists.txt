@@ -20,5 +20,7 @@ add_executable(studio21 Studio21.cpp)
 target_link_libraries(studio21 mockos)
 
 add_executable(lab5 Lab5.cpp
-        ../include/mockos/enum.h)
+        ../include/mockos/enum.h
+        ../include/mockos/VideoFile.h
+        ../lib/mockos/VideoFile.cpp)
 target_link_libraries(lab5 mockos)

@@ -2,6 +2,7 @@
 #include <iostream>
 #include "mockos/ImageFile.h"
 #include "mockos/TextFile.h"
+#include "mockos/VideoFile.h"
 
 using namespace std;
 
@@ -29,8 +30,14 @@ void BasicDisplayVisitor::visit_ImageFile(ImageFile* file) {
         cout<<endl;
     }
 
-
-
 }
 
+void BasicDisplayVisitor::visit_VideoFile(VideoFile* file) {
+    auto frames = file->readFrames();
+    BasicDisplayVisitor visitor;
+    for (auto frame : frames) {
+        frame->accept(&visitor);
+        cout<<endl<<endl<<endl;;
+    }
+}
 

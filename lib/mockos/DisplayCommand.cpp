@@ -26,8 +26,11 @@ int DisplayCommand::execute(std::string input) {
         if (file != nullptr) {
             file->accept(&visitor);
             system->closeFile(file);
+            return success;
         }
-        return success;
+        else {
+            return invalid_display;
+        }
     }
     else if (command=="-d") {
         //print out the unformatted file content using file->read()
@@ -37,9 +40,11 @@ int DisplayCommand::execute(std::string input) {
             cout<<character;
         }
         cout<<endl;
+        system->closeFile(file);
         return success;
-    }else {
-        return command_not_exist;
+    }
+    else {
+        return command_does_not_exist;
     }
 }
 

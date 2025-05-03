@@ -15,6 +15,16 @@ enum file_system {
     null_file_pointer=3,
     file_already_exist_in_system=4,
 };
+
+enum Image_File {
+    invalid_character = 21,
+    invalid_size = 22,
+    operation_not_supported = 23,
+};
+
+enum Video_File {
+};
+
 enum Command_Prompt{
     quit=-7,
     command_exist=-3,
@@ -32,6 +42,11 @@ enum Simple_File_Factory {
     expected_name_length=4,
 };
 
+enum Display_Command {
+    invalid_display = 301,
+    command_does_not_exist = 302,
+};
+
 enum LS_Command {
     Invalid_ls_command=100,
     line_width=21,
@@ -41,6 +56,7 @@ enum Removed_Command {
     specify_file_removed=101,
     deletion_failed=102,
 };
+
 
 enum Cat_Command {
     command_not_exist = 293,
