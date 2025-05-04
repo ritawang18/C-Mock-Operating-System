@@ -1,5 +1,6 @@
 # Studio 18
 
+1. Rita Wang, Travis Kuo, Koji Wong
 2. If we had a concrete file system (with concrete file classes), 
 adding a new concrete file type would mean having to change the concrete file system. 
 However, with an abstract file system and abstract files, the concrete file type can be changed independently 
