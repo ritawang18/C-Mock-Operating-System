@@ -1,4 +1,5 @@
 # Studio 17
+1. Rita Wang, Travis Kuo, Koji Wong
 2. We tested by using the input given in the instructions and calling all of the methods on it to check for desired output.
 
 vector<char> lol = { 'X', ' ', 'X', ' ' , 'X', ' ' , 'X',' ' , 'X', '3' };
