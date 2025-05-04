@@ -67,7 +67,7 @@ int CatCommand::execute(std::string input) {
             return file_doesnot_exist;
         }
         vector<char> newdata; //so idk if this is gonna be a problem if it like destroys itself...
-        cout<<"input data to be appended to the file. Enter :wq to save and quit, enter :q to quit without saving"<<endl;
+        cout<<"input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving"<<endl;
         string data;
         while (true) {
             getline(cin, data);

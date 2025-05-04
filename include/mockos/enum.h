@@ -23,6 +23,7 @@ enum Image_File {
 };
 
 enum Video_File {
+    invalid_input = 31,
 };
 
 enum Command_Prompt{

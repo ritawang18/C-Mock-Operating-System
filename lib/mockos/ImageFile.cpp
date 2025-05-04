@@ -53,6 +53,8 @@ void ImageFile::accept(AbstractFileVisitor* visitor) {
 AbstractFile * ImageFile::clone(string name) {
     name+=".img";
     AbstractFile *file = new ImageFile(name);
-    file->write(this->read()); //this might break because we haven't set the size thing. Wait I think write in Imagefile handles size but textfile needs the copy and the original to have the same size
+    vector<char> input = this->read();
+    input.push_back(size);
+    file->write(input);
     return file;
 }

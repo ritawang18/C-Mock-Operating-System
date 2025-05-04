@@ -19,7 +19,7 @@ void CommandPrompt::setFileFactory(AbstractFileFactory* newfactory) {
 
 int CommandPrompt::addCommand(std::string name, AbstractCommand* newcommand) {
     if (commands.insert(make_pair(name, newcommand)).second) { //checks for duplicity
-        return 0;
+        return success;
     }
     return command_exist;
 }
@@ -41,7 +41,6 @@ std::string CommandPrompt::prompt() {
 int CommandPrompt::run() {
     while (true) {
         string input = this->prompt();
-        cout<<input<<endl;
         if (input == "q") {
             return quit;
         }
@@ -111,6 +110,12 @@ int CommandPrompt::run() {
             }
         }
 
+    }
+}
+
+CommandPrompt::~CommandPrompt() {
+    for (auto aCommand: commands) {
+        delete aCommand.second;
     }
 }
 

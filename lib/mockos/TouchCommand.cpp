@@ -43,9 +43,13 @@ int TouchCommand::execute(std::string input) {
         PasswordProxy *proxy= new PasswordProxy(file,pwd); //MIGHT THROW ERROR BC DEREFERENCING DELETED OBJECT
         return system->addFile(name, proxy);
     }
+
     else {
+        cout<<"Command parameter does not exist"<<endl;
         return this_command_not_exist;
     }
+
+
 }
 
 void TouchCommand::displayInfo() {

@@ -36,7 +36,7 @@ int CopyCommand::execute(std::string input) {
     //call clone to clone to the new file/proxy
     AbstractFile* newfile=file->clone(copyname);
 
-    //copy not created when the newfile is a nulllptr?
+    //copy not created when the newfile is a nullptr?
     if (newfile == nullptr) {
         system->closeFile(file);
         return copy_not_created;

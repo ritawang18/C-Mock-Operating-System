@@ -13,6 +13,7 @@
 #include "mockos/MacroCommand.h"
 #include "mockos/CatCommand.h"
 #include "mockos/RenameParsingStrategy.h"
+#include "mockos/TouchCatDsParsingStrategy.h"
 
 using namespace std;
 
@@ -24,38 +25,43 @@ int main() {
     cp->setFileSystem(sfs);
     cp->setFileFactory(sff);
 
-
+    //basic commands
     AbstractCommand * touch = new TouchCommand(sfs, sff);
     AbstractCommand * ls = new LSCommand(sfs);
     AbstractCommand * ds = new DisplayCommand(sfs);
     AbstractCommand * cat = new CatCommand(sfs);
+    AbstractCommand * copy = new CopyCommand(sfs);
+    AbstractCommand * remove = new RemoveCommand(sfs);
 
     cp->addCommand("touch", touch);
     cp->addCommand("ls", ls);
     cp->addCommand("ds", ds);
     cp->addCommand("cat", cat);
-    cp->run();
-
-
-    std::vector<AbstractCommand *> commands;
-    AbstractCommand * copy = new CopyCommand(sfs);
-    AbstractCommand * remove = new RemoveCommand(sfs);
-    commands.push_back(copy);
-    commands.push_back(remove);
+    cp->addCommand("cp", copy);
+    cp->addCommand("rm", remove);
+    //adding rename command
+    MacroCommand * rename = new MacroCommand(sfs);
     AbstractParsingStrategy * rps = new RenameParsingStrategy();
-    AbstractCommand * rename = new MacroCommand(sfs);
+    rename->setParseStrategy(rps);
+    rename->addCommand(copy);
+    rename->addCommand(remove);
     cp->addCommand("rn", rename);
 
     //additional MacroCommand of choosing
     //Touch+cat+ds
-    std::vector<AbstractCommand *> commands1;
-    AbstractCommand * display = new DisplayCommand(sfs);
-    AbstractCommand * add = new CatCommand(sfs);
-    commands1.push_back(touch);
-    commands1.push_back(add);
-    commands1.push_back(display);
-    AbstractCommand * combine= new MacroCommand(sfs);
-
+    MacroCommand * combine = new MacroCommand(sfs);
+    AbstractParsingStrategy * tcd = new TouchCatDsParsingStrategy();
+    combine->setParseStrategy(tcd);
+    combine->addCommand(touch);
+    combine->addCommand(cat);
+    combine->addCommand(ds);
     cp->addCommand("touch+cat+ds", combine);
+
+    cp->run();
+
+    //deallocate memory
+    delete sfs;
+    delete sff;
+    delete cp;
 
 }

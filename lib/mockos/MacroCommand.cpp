@@ -38,3 +38,9 @@ void MacroCommand::displayInfo() {
     cout<< "MacroCommand construct command out of exisiting commands"<<endl;
 }
 
+MacroCommand::~MacroCommand() {
+    //commands are already deleted by command prompt
+    delete strategy;
+}
+
+

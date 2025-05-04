@@ -16,6 +16,7 @@ public:
     void accept(AbstractFileVisitor*) override;
     AbstractFile* clone(std::string name) override;
     //video-specific
+    ~VideoFile() override;
     std::vector<ImageFile *> readFrames();
     //may need more...
 };

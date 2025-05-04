@@ -2,6 +2,7 @@
 #include <iostream>
 #include "mockos/ImageFile.h"
 #include "mockos/TextFile.h"
+#include "mockos/VideoFile.h"
 
 using namespace std;
 

@@ -12,7 +12,7 @@ public:
     void displayInfo() override;
     void addCommand(AbstractCommand *);
     void setParseStrategy(AbstractParsingStrategy *);
-
+    ~MacroCommand() override;
 private:
     std::vector<AbstractCommand *> commands;
     AbstractParsingStrategy * strategy;

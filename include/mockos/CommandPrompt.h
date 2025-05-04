@@ -13,6 +13,7 @@ public:
     void setFileFactory(AbstractFileFactory*);
     int addCommand(std::string, AbstractCommand*);
     int run();
+    ~CommandPrompt();
 protected:
     void listCommands();
     std::string prompt();

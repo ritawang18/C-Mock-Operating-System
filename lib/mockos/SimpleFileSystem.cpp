@@ -94,3 +94,9 @@ set<std::string> SimpleFileSystem::getFileNames() {
     return fileNames;
 }
 
+SimpleFileSystem::~SimpleFileSystem() {
+    for (auto file_pair: files) {
+        delete file_pair.second;
+    }
+}
+
