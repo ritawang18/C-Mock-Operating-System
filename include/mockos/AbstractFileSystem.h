@@ -1,3 +1,7 @@
+//
+// This file contains member functions declarations for the AbstractFileSystem interface
+//
+
 #pragma once
 #include <mockos/AbstractFile.h>
 #include <string>

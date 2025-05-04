@@ -1,3 +1,7 @@
+//
+// This file contains member variables and functions declarations for the PasswordProxy class
+//
+
 #pragma once
 #include <string>
 #include "AbstractFile.h"

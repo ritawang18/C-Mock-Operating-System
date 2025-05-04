@@ -1,3 +1,6 @@
+//
+// This file contains member functions definitions for the TextFile class
+//
 
 #include "mockos/TextFile.h"
 

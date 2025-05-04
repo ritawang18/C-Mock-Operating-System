@@ -1,3 +1,7 @@
+//
+// This file contains member functions definitions for the VideoFile class (composition of image files)
+//
+
 #include "mockos/VideoFile.h"
 #include "mockos/enum.h"
 #include <iostream>

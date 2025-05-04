@@ -1,3 +1,7 @@
+//
+// This file contains member functions definitions for the DisplayCommand class
+//
+
 #include <iostream>
 #include "mockos/DisplayCommand.h"
 #include "mockos/enum.h"

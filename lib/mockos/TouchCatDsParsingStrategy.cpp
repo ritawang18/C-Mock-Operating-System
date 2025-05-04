@@ -1,3 +1,7 @@
+//
+// This file contains member functions definitions for the TouchCatDsParsingStrategy class
+//
+
 #include "mockos/TouchCatDsParsingStrategy.h"
 #include <vector>
 

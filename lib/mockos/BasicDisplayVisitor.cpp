@@ -1,3 +1,7 @@
+//
+// This file contains member functions definitions for the BasicDisplayVisitor class (used for formatted use of DisplayCommand)
+//
+
 #include "mockos/BasicDisplayVisitor.h"
 #include <iostream>
 #include "mockos/ImageFile.h"

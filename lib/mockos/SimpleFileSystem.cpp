@@ -1,3 +1,7 @@
+//
+// This file contains member functions definitions for the SimpleFileSystem class
+//
+
 #include "mockos/SimpleFileSystem.h"
 #include "mockos/enum.h"
 #include <string>

@@ -1,5 +1,8 @@
-#include "./mockos/PasswordProxy.h"
+//
+// This file contains member functions definitions for the PasswordProxy class
+//
 
+#include "./mockos/PasswordProxy.h"
 #include <iostream>
 #include <string>
 using namespace std;

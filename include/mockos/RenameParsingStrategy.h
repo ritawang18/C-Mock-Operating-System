@@ -1,3 +1,7 @@
+//
+// This file contains member functions declarations for the RenameParsingStrategy class
+//
+
 #pragma once
 
 #include "MacroCommand.h"

@@ -1,3 +1,6 @@
+//
+// This file contains member functions declarations for the AbstractFileFactory interface
+//
 
 #pragma once
 

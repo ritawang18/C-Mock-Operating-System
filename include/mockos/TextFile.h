@@ -1,3 +1,7 @@
+//
+// This file contains variables and member functions declarations for the TextFile class
+//
+
 #pragma once
 
 #include <string>

@@ -1,3 +1,7 @@
+//
+// This file contains member functions declarations for the AbstractFileVisitor interface
+//
+
 #pragma once
 
 class ImageFile;

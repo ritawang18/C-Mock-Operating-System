@@ -1,3 +1,6 @@
+//
+// This file contains member functions definitions for the SimpleFileFactory class (creates files for factory pattern)
+//
 
 #include "./mockos/SimpleFileFactory.h"
 #include "./mockos/SimpleFileSystem.h"

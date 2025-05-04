@@ -1,4 +1,8 @@
+//
+// This file contains variables and member functions declarations for the VideoFile class (composition of image files)
+//
 #pragma once
+
 #include "ImageFile.h"
 
 class VideoFile : public AbstractFile{

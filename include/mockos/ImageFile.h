@@ -1,3 +1,7 @@
+//
+// This file contains member variables and functions declarations for the ImageFile class
+//
+
 #pragma once
 #include "AbstractFile.h"
 #include <string>

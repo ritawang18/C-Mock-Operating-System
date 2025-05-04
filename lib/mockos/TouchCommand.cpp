@@ -1,3 +1,6 @@
+//
+// This file contains member functions definitions for the TouchCommand class
+//
 
 #include <iostream>
 #include "mockos/TouchCommand.h"

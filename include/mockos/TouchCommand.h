@@ -1,3 +1,7 @@
+//
+// This file contains variables and member functions declarations for the TouchCommand class
+//
+
 #pragma once
 #include "AbstractCommand.h"
 #include "AbstractFileFactory.h"

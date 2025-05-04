@@ -1,3 +1,7 @@
+//
+// This file contains variables and  member functions declarations for the SimpleFileSystem class
+//
+
 #pragma once
 #include "AbstractFileSystem.h"
 #include <string>

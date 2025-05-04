@@ -1,3 +1,6 @@
+//
+// This file contains member functions definitions for the Cat class
+//
 
 #include <iostream>
 #include "mockos/CatCommand.h"

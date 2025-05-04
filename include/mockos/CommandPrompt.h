@@ -1,3 +1,7 @@
+//
+// This file contains member variables and functions declarations for the CommandPrompt class
+//
+
 #pragma once
 
 #include <iostream>

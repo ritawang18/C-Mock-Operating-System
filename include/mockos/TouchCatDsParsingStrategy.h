@@ -1,3 +1,7 @@
+//
+// This file contains member functions declarations for the TouchCatDsParsingStrategy class
+//
+
 #pragma once
 
 #include "MacroCommand.h"

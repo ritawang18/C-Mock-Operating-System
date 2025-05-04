@@ -1,5 +1,7 @@
+//
+// This file contains member functions definitions for the RemoveCommand class
+//
 #include "mockos/RemoveCommand.h"
-
 #include "mockos/MetadataDisplayVisitor.h"
 #include "mockos/enum.h"
 

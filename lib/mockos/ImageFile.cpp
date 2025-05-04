@@ -1,3 +1,7 @@
+//
+// This file contains member functions definitions for the ImageFile class
+//
+
 #include "mockos/ImageFile.h"
 #include <iostream>
 #include <ostream>

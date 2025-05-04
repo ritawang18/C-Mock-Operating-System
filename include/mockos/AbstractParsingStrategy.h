@@ -1,3 +1,7 @@
+//
+// This file contains member functions declarations for the AbstractParsingStrategy interface
+//
+
 #pragma once
 
 #include <vector>

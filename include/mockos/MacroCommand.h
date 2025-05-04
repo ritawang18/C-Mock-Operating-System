@@ -1,3 +1,7 @@
+//
+// This file contains member variables and functions declarations for the MacroCommand class (composition of commands)
+//
+
 #pragma once
 #include "AbstractCommand.h"
 #include "AbstractFileSystem.h"

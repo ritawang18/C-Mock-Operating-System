@@ -1,3 +1,6 @@
+//
+// This file contains member variables and functions declarations for the LSCommand class
+//
 #pragma once
 #include "AbstractCommand.h"
 #include "AbstractFileSystem.h"

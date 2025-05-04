@@ -1,3 +1,7 @@
+//
+// This file contains member functions definitions for the RenameParsingStrategy class
+//
+
 #include "mockos/RenameParsingStrategy.h"
 #include <sstream>
 

@@ -1,3 +1,7 @@
+//
+// This file contains member functions definitions for the MetaDisplayVisitor class
+//
+
 #include "mockos/MetadataDisplayVisitor.h"
 #include <iostream>
 #include "mockos/ImageFile.h"

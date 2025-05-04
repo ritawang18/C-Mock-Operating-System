@@ -1,3 +1,7 @@
+//
+// This file contains member functions declarations for the MetaDisplayVisitor class
+//
+
 #pragma once
 
 #include "AbstractFileVisitor.h"

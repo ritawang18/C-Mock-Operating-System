@@ -1,3 +1,7 @@
+//
+// This file contains member functions declarations for the AbstractCommand interface
+//
+
 #pragma once
 
 #include <iostream>

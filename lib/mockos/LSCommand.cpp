@@ -1,3 +1,7 @@
+//
+// This file contains member functions definitions for the LSCommand class
+//
+
 #include "mockos/LSCommand.h"
 #include <iomanip>
 

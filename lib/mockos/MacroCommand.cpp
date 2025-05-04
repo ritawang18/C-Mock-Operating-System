@@ -1,3 +1,7 @@
+//
+// This file contains member functions definition for the MacroCommand class (composition of commands)
+//
+
 #include "mockos/MacroCommand.h"
 #include "mockos/enum.h"
 #include <vector>

@@ -1,3 +1,7 @@
+//
+// This file contains member functions declarations for the BasicDisplayVisitor class (used for formatted use of DisplayCommand)
+//
+
 #pragma once
 
 #include "AbstractFileVisitor.h"

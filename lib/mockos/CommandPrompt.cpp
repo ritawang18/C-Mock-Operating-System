@@ -1,3 +1,7 @@
+//
+// This file contains member functions definitions for the CommandPrompt class
+//
+
 #include "mockos/CommandPrompt.h"
 #include "mockos/enum.h"
 #include <iostream>

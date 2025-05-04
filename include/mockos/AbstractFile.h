@@ -1,3 +1,6 @@
+//
+// This file contains member functions declarations for the AbstractFile interface
+//
 #pragma once
 
 #include <vector>

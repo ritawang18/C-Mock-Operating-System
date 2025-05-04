@@ -1,3 +1,7 @@
+//
+// This file contains member variables and functions declarations for the CopyCommand class
+//
+
 #pragma once
 #include "AbstractCommand.h"
 #include "AbstractFileFactory.h"
