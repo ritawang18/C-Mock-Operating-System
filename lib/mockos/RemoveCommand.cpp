@@ -29,5 +29,5 @@ int RemoveCommand::execute(std::string input) {
 }
 
 void RemoveCommand::displayInfo() {
-    cout<< "Remove command removes the file from the file system"<<endl;
+    cout<< "Remove command removes the file from the file system. Usage: rm <filename>"<<endl;
 }

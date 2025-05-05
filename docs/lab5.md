@@ -1,18 +1,15 @@
 # CSE 332 Lab Base
-Repository for submitting lab work
 
-Note: We will read this file as raw text rather than markdown.
+**Name: Rita Wang, Travis Kuo, Koji Wong**
+**Lab #: 5**
 
-Name: Rita Wang, Travis Kuo, Koji Wong
-Lab #: 5
-Contribution:
-Rita Wang-Wrote catcommand, display command copycommand and Macrocommand. Debugged touchcommand, catcommand and copy command
-Travis Kuo: Wrote touchcommand catcommand and extra credit. Debugged displaycommand and extra credit
-Koji Wong: Debugged the rest of the lab, checked for memory allocation and completed documentation
+**Contribution:**
+Rita Wang-Wrote catcommand, display command copycommand and Macrocommand. Debugged touchcommand, catcommand and copy command. Wrote documendation
+Travis Kuo: Wrote touchcommand catcommand and extra credit. Debugged displaycommand and extra credit. Wrote documentation
+Koji Wong: Debugged the rest of the lab and tested the code on remote desktop
 
 
-Document your lab work here according to the lab specification
-Exit Codes:
+**Exit Codes:**
 0-success
 3-null_file_pointer
 4-file_already_exist_in_system
@@ -42,7 +39,7 @@ Exit Codes:
 107-parse_error
 
 
-Errors encountered:
+**Errors encountered:**
 - Exception=EXC_BAD_ACCESS(code=1,address=0x0)
 We got this error when running the combined command touch+cat+ds. We got his error because we didn't set an AbstractParsingStrategy for the combined MacroCommand.
 The error is fixed when we dynamically created a TouchCatDsParsingStrategy and set it as the strategy for the combined Macrocommand
@@ -70,68 +67,8 @@ We used open file to retrieve access to the pointer, but we never closed them (r
 
 
 
-
-
-
-Test For the Combined Command touch+cat+ds:
-We created a combined command touch+cat+ds that combines the touch, cat and ds command. Here are the test cases we ran:
-Test 1:
-Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
-$ touch+cat+ds file1.txt
-input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
-1234
-:wq
-1234
-Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
-
-The combined command creates the file, call cat to write to the file and immediately display the file content, which is printed out to the console after :wq
-
-Test 2:
-$ touch+cat+ds file2.txt
-input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
-3456
-:q
-
-Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
-
-In this test we entered ":q" to quit without saving, the next line prints out the file content, which should be empty
-
-Test 3:
-Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
-$ touch+cat+ds file3.img
-input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
-X X X X X3
-:wq
-X X
-X
-X X
-Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
-
-In this test we created an image file and entered the file content. The program automatically displays the file content in a formatted way
-
-Test 4:
-Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
-$ touch+cat+ds file3.img
-input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
-X X X X X3
-:wq
-X X
-X
-X X
-Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
-$ touch+cat+ds file3.img
-File unable to be added to system
-Command failed.
-Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
-
-This test is the continuation of the last test. file3.img has been already created. When I call the touch+cat+ds file3.img the programs print out :
-"File unable to be added to system
-Command failed."
-because file3.img has already been created and written
-
-
-Test for the Whole Lab:
-Test 1:
+**Test for the Whole Lab:**
+Test 1: create file and write to the file without saving
 /Users/ritawangyixuan/CLionProjects/oop-work-ritatraviskoji/cmake-build-debug/src/lab5
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch file1.txt
@@ -146,7 +83,8 @@ $ ds file1.txt
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $
 
-Test 2:
+
+Test 2: enter help to look up the list of commands and look up each command in details
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ help
 cat
@@ -171,7 +109,8 @@ $ q
 
 Process finished with exit code 0
 
-Test 3:
+
+Test 3: improper commands without filenames
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch
 Command failed.
@@ -184,7 +123,8 @@ $ ls
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $
 
-Test 4:
+
+Test 4: create a password protected file, write to the file and display the file with valid password
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch file1.txt -p
 What is the password?
@@ -196,15 +136,18 @@ input data to be written to the file. Enter :wq to save and quit, enter :q to qu
 :wq
 Enter password:
 lab5
+Password Correct!
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ ds file1.txt
 Enter password:
 lab5
+Password Correct!
 1234
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $
 
-Test 5:
+
+Test 5: create a file and write to the file without saving
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch file2.txt
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
@@ -218,7 +161,8 @@ $ ds file2.txt
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $
 
-Test 6:
+
+Test 6: create two text files, write to the two files and use ls and ls-m to display the filenames, file type and file size
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch file1.txt
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
@@ -247,7 +191,9 @@ file2.img image 9
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $
 
-Test 7:
+
+
+Test 7: create a text file and append to the text file and display the text file. Create an image file, write to the file and display the file in the formatted and unformatted way
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch file.txt
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
@@ -283,7 +229,9 @@ X X X X X
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $
 
-Test 8:
+
+
+Test 8: create a text file, write to the file and make a copy of the file. Wrote to the copy version and use ds to see the copy and the original versions are seperate from each other
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch file.txt
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
@@ -318,7 +266,9 @@ file_copy.txt text 11
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $
 
-Test 9:
+
+
+Test 9: create an password-protected image file, write to the file and make a copy of the file. Wrote to the copy version and use ds to see the copy and the original versions are seperate from each other
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch file.img -p
 What is the password?
@@ -330,12 +280,14 @@ X X X X X3
 :wq
 Enter password:
 2618
+Password Correct!
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ cp file.img file_copy
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ ds file_copy.img
 Enter password:
 2618
+Password Correct!
 X X
 X
 X X
@@ -346,17 +298,21 @@ XXXXXXXXX3
 :wq
 Enter password:
 2618
+Password Correct!
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ ds file.img
 Enter password:
 2618
+Password Correct!
 X X
 X
 X X
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $
 
-Test 10:
+
+
+Test 10: create two text file, rename them, wrote to them and call ds to display their file name, type and size
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch file.txt
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
@@ -402,7 +358,8 @@ Enter a command, q to quit, help for a list of commands, or help followed by a c
 $
 
 
-Test 11:
+
+Test 11: rename command fails when the original file name is missing the type extension. Create a password protected image file, rename it, write to it and display it
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch file1.txt
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
@@ -426,12 +383,14 @@ XX X2
 :wq
 Enter password:
 lab5
+Password Correct!
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ rn file2.img new2
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ ds new2.img
 Enter password:
 lab5
+Password Correct!
 XX
 X
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
@@ -440,7 +399,9 @@ Command failed.
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $
 
-Test 12:
+
+
+Test 12: Playing around with touch, rm and rn to create, copy and delete files. Used ls to check if the program correclty keep track of all the files operations
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch file.txt
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
@@ -479,7 +440,140 @@ Enter a command, q to quit, help for a list of commands, or help followed by a c
 $
 
 
-Extra Credit (Video File):
+Test 13: Create a password-protected image file and copy the file. If the password entered is incorrect any cat and ds command will fail
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch file.txt
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch file2.img -p
+What is the password?
+2618
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ cat file2.img
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+X X X 2
+:wq
+Enter password:
+1234
+Password Incorrect!
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ cat file2.img
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+X X X 2
+:wq
+Enter password:
+2618
+Password Correct!
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ copy file2.img new2
+Command not found.
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ cp file2.img new2
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ cat new2
+Command failed.
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ cat new2.img
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+X XX2
+:wq
+Enter password:
+1234
+Password Incorrect!
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ cat new2.img
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+X XX2
+:wq
+Enter password:
+2618
+Password Correct!
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ ds new2.img
+Enter password:
+2618
+Password Correct!
+X
+XX
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ ds file2.img
+Enter password:
+2618
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$
+
+Test 14: Enter "q" to quit the program at anytime
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch file2.img -p
+What is the password?
+2618
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ q
+
+Process finished with exit code 0
+
+
+
+**Test For the Combined Command touch+cat+ds:**
+We created a combined command touch+cat+ds that combines the touch, cat and ds command. Here are the test cases we ran:
+Test 1:
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch+cat+ds file1.txt
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+1234
+:wq
+1234
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+
+The combined command creates the file, call cat to write to the file and immediately display the file content, which is printed out to the console after :wq
+
+
+Test 2:
+$ touch+cat+ds file2.txt
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+3456
+:q
+
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+
+In this test we entered ":q" to quit without saving, the next line prints out the file content, which should be empty
+
+
+Test 3:
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch+cat+ds file3.img
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+X X X X X3
+:wq
+X X
+X
+X X
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+
+In this test we created an image file and entered the file content. The program automatically displays the file content in a formatted way
+
+
+Test 4:
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch+cat+ds file3.img
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+X X X X X3
+:wq
+X X
+X
+X X
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch+cat+ds file3.img
+File unable to be added to system
+Command failed.
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+
+This test is the continuation of the last test. file3.img has been already created. When I call the touch+cat+ds file3.img the programs print out :
+"File unable to be added to system
+Command failed."
+because file3.img has already been created and written
+
+
+**Extra Credit (Video File):**
 - The VideoFile was implemented as a composition of image files. It inherited the AbstractFile interface to be able to interact with the other commands without much changing of other classes.
   - Implementation of functions:
     - getSize
@@ -499,7 +593,8 @@ Extra Credit (Video File):
     - readFrames
       - returns the vector containing the frames (image files) in the video, used for formatted printing. 
 
-TESTING:
+**TESTING for extra credit:**
+Test 1:
 Creating, Writing:
 $ touch+cat+ds video.mp4
 input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
@@ -530,7 +625,7 @@ XX
 
 Video is created, saved and displayed as expected  
 
-
+Test 2:
 Password, Appending, Cloning, Removing:
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ touch vp.mp4 -p
@@ -540,20 +635,21 @@ Enter a command, q to quit, help for a list of commands, or help followed by a c
 $ cat vp.mp4 -a
 Enter password:
 lol
-
+Password Correct!
 input data to be appended to the file. Enter :wq to save and quit, enter :q to quit without saving
 XXXX XXXX3
 :wq
 Enter password:
 lol
+Password Correct!
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
 $ ds vp.mp4
 Enter password:
 lol
+Password Correct!
 XXX
 X X
 XXX
-
 
 
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
@@ -565,15 +661,109 @@ Enter a command, q to quit, help for a list of commands, or help followed by a c
 $ ds video.mp4
 Enter password:
 lol
+Password Correct!
 XXX
 X X
 XXX
 
 Password prompt works as intended in touch-ing, appending, and renamed (copy + remove), still displaying its one frame video (a donut)
 
+Test 4:
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch+cat+ds video2.mp4
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+XXXXXXXXX3
+XXX 2
+X XX2
+X X X X X3
+:wq
+XXX
+XXX
+XXX
 
 
 
+XX
+X
 
 
 
+X
+XX
+
+
+
+X X
+X
+X X
+
+
+
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ 
+
+The combined command touch+cat+ds works properly for the video files as it creates the file, write to the file and automatically display the file
+
+
+Test 5:
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch+cat+ds file1.mp4
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+XXXX XXX 3
+XX X2
+:wq
+XXX
+X X
+XX
+
+
+
+XX
+X
+
+
+
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch file2.mp4 -p
+What is the password?
+lab5
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ cat file2.mp4
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+X X 2
+:wq
+Enter password:
+lab5
+Password Correct!
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ ls
+file1.mp4            file2.mp4
+
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ ls -m
+file1.mp4 video 2
+Enter password:
+lab5
+Password Correct!
+file2.mp4 video 1
+
+This test shows that the ls command works properly to display the normal video file and the password protected video file. To display the file type and file size of the video file the program asked for the user to enter the password
+
+
+Test 6:
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch vp.mp4 -p
+What is the password?
+lab5
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ cat vp.mp4
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+XXXX XXXX3
+:wq
+Enter password:
+1234
+Password Incorrect!
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ 
+
+This test shows the password protected video file won't be sucessfully written if the password entered is incorrect

@@ -21,8 +21,10 @@ std::string PasswordProxy::passwordPrompt() {
 
 bool PasswordProxy::checkPassword(std::string check_password) {
     if (check_password==password) {
+        cout<<"Password Correct!"<<endl;
         return true;
     }
+    cout<<"Password Incorrect!"<<endl;
     return false;
 }
 
