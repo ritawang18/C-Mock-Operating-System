@@ -6,7 +6,7 @@
 **Contribution:**
 Rita Wang-Wrote catcommand, display command copycommand and Macrocommand. Debugged touchcommand, catcommand and copy command. Wrote documendation
 Travis Kuo: Wrote touchcommand catcommand and extra credit. Debugged displaycommand and extra credit. Wrote documentation
-Koji Wong: Debugged the rest of the lab and tested the code on remote desktop
+Koji Wong: Wrote catcommand, lscommand, debugged the rest of the lab, performed tests and fixed code on remote desktop. Wrote documentation
 
 
 **Exit Codes:**
@@ -65,7 +65,11 @@ It turned out to be an issue with the clone method. We were calling write to a n
 - Failing to pass certain tests regarding display commands
 We used open file to retrieve access to the pointer, but we never closed them (resolved by using delete)
 
+- Build warnings in CatCommand execute function
+We were missing several return values for certain cases. To fix this, I added missing return statements. 
 
+- Build warnings in TouchCommand execute function
+We were missing return pathways for different cases. To fix this, I added missing return statements for certain cases. 
 
 **Test for the Whole Lab:**
 Test 1: create file and write to the file without saving

@@ -13,7 +13,6 @@ using namespace std;
 
 TouchCommand::TouchCommand(AbstractFileSystem * newsystem, AbstractFileFactory * newfactory): system(newsystem), factory(newfactory) {}
 
-
 int TouchCommand::execute(std::string input) {
     istringstream iss(input);
     string name;
@@ -33,6 +32,8 @@ int TouchCommand::execute(std::string input) {
             }
             return success;
         }
+        // Add return for case where file is nullptr
+        return file_creation_failed;
     }
 
     //if the file is password protected
@@ -49,8 +50,6 @@ int TouchCommand::execute(std::string input) {
         cout<<"Command parameter does not exist"<<endl;
         return this_command_not_exist;
     }
-
-
 }
 
 void TouchCommand::displayInfo() {

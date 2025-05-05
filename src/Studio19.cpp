@@ -32,13 +32,12 @@ int main() {
 
     AbstractFileVisitor *  vistor = new BasicDisplayVisitor();
 
-    ImageFile imgFileTest = new ImageFile(file);
+    ImageFile* imgFileTest = new ImageFile("testimage");
 
-    vistor->visit_ImageFile(&imgFileTest);
+    vistor->visit_ImageFile(imgFileTest);
 
-
-
-
+    delete vistor;
+    delete imgFileTest;
 
     return 0;
 }

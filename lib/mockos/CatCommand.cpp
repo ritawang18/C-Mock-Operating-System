@@ -15,7 +15,6 @@ CatCommand::CatCommand(AbstractFileSystem * newsystem): system(newsystem) {
 
 }
 
-
 int CatCommand::execute(std::string input) {
     istringstream iss(input);
     string name;
@@ -65,6 +64,10 @@ int CatCommand::execute(std::string input) {
             system->closeFile(file);
             return success;
         }
+
+        // Default return if data is neither ":wq" nor ":q"
+        system->closeFile(file);
+        return success;
     }
 
     //if the user just want to write or rewrite to the file but not append
@@ -102,12 +105,17 @@ int CatCommand::execute(std::string input) {
             system->closeFile(file);
             return success;
         }
+
+        // Default return if data is neither ":wq" nor ":q"
+        system->closeFile(file);
+        return success;
     }
 
     else {
         return command_not_exist;
     }
 }
+
 
 //display info for cat
 void CatCommand::displayInfo() {
