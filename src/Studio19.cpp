@@ -36,8 +36,11 @@ int main() {
 
     vistor->visit_ImageFile(imgFileTest);
 
+    //properly prevent memory leaks
     delete vistor;
     delete imgFileTest;
+    delete system;
+    delete factory;
 
     return 0;
 }

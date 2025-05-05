@@ -21,4 +21,11 @@ int main() {
     cout<<proxy1.getName()<<endl;
     cout<<proxy1.getSize()<<endl;
     proxy1.accept(visitor);
+
+    // Memory leak fix: add proper cleanup
+    delete visitor;
+    delete imgFile;  // file is managed by proxy1
+    delete factory;
+
+    return 0;
 }

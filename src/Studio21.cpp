@@ -26,5 +26,11 @@ int main() {
     cp->addCommand("ls", ls);
     cp->run();
 
+    //memory leak fix: add proper cleanup
+    delete cp;  // This will also delete touch and ls commands
+    delete sfs;
+    delete sff;
+
+    return 0;
 
 }

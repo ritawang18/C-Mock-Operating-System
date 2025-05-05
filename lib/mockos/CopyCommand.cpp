@@ -46,6 +46,12 @@ int CopyCommand::execute(std::string input) {
     int result;
     result=system->addFile(newfile->getName(),newfile);
     system->closeFile(file);
+
+    //prevent memory leak by deleting newfile if it couldn't be added to the system
+    if (result != success) {
+        delete newfile;
+    }
+
     //return the non-zero enum value when the file failed to be added to the systems
     return result;
 

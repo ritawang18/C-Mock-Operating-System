@@ -29,5 +29,10 @@ int main()
     file->read();
     cout<<file->append(lol)<<endl<<endl<<endl;
 
+
+    // Memory leak fix: add proper cleanup
+    delete system;  // This will also delete file and imgFile
+    delete factory;
+
     return 0;
 }
