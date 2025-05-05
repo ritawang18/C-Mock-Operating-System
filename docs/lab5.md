@@ -6,7 +6,7 @@
 **Contribution:**
 Rita Wang-Wrote catcommand, display command copycommand and Macrocommand. Debugged touchcommand, catcommand and copy command. Wrote documendation
 Travis Kuo: Wrote touchcommand catcommand and extra credit. Debugged displaycommand and extra credit. Wrote documentation
-Koji Wong: Wrote catcommand, lscommand, debugged the rest of the lab, performed tests and fixed code on remote desktop. Wrote documentation
+Koji Wong: Wrote catcommand, lscommand. debugged all memory leaks, copycommand, and the rest of the lab. performed tests + fixes on remote desktop. Wrote documentation
 
 
 **Exit Codes:**
@@ -70,6 +70,9 @@ We were missing several return values for certain cases. To fix this, I added mi
 
 - Build warnings in TouchCommand execute function
 We were missing return pathways for different cases. To fix this, I added missing return statements for certain cases. 
+
+- Memory leak in CopyCommand
+In an edge case of CopyCommand where the newFile wasn't able to be properly added to the system, there was a memory leak where newFile wasn't being deleted. Adding conditional logic to deallocate the newFile memory fixed this.
 
 **Test for the Whole Lab:**
 Test 1: create file and write to the file without saving
