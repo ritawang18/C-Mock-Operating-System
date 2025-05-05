@@ -41,38 +41,39 @@ Koji Wong: Wrote catcommand, lscommand. debugged all memory leaks, copycommand, 
 
 **Errors encountered:**
 - Exception=EXC_BAD_ACCESS(code=1,address=0x0)
-We got this error when running the combined command touch+cat+ds. We got his error because we didn't set an AbstractParsingStrategy for the combined MacroCommand.
-The error is fixed when we dynamically created a TouchCatDsParsingStrategy and set it as the strategy for the combined Macrocommand
+  We got this error when running the combined command touch+cat+ds. We got his error because we didn't set an AbstractParsingStrategy for the combined MacroCommand.
+  The error is fixed when we dynamically created a TouchCatDsParsingStrategy and set it as the strategy for the combined Macrocommand
 
 - Exception=EXC_BAD_ACCESS(code=1,address=0x0)
-Got this error when trying to use copy to move a subset of a vector into a new input vector. It was throwing an exception because we were trying to use the beginning iterator, but no space was allocated yet. Instead we used a back inserter.
+  Got this error when trying to use copy to move a subset of a vector into a new input vector. It was throwing an exception because we were trying to use the beginning iterator, but no space was allocated yet. Instead we used a back inserter.
 
 - Saying "Command Not Found" everytime we used a password proxy
-Had to due with using getline() and cin...
-the command prompt was running getline() without user input because there was a new line character still in the stream so this was solved by using cin.ignore()
+  Had to due with using getline() and cin...
+  the command prompt was running getline() without user input because there was a new line character still in the stream so this was solved by using cin.ignore()
 
 - Files and commands weren't being deleted properly, memory leaks everywhere...
-We forgot to create the destructors for like every class, we solved this by deallocating files and commands in the destructors of the classes that hold them, for example, the file system calls delete on its files and command prompt calls delete on the commands.
-Also, videofile destructor calls delete on its image files.
-Another reason is that some base classes didn't define their destructor as virtual.
+  We forgot to create the destructors for like every class, we solved this by deallocating files and commands in the destructors of the classes that hold them, for example, the file system calls delete on its files and command prompt calls delete on the commands.
+  Also, videofile destructor calls delete on its image files.
+  Another reason is that some base classes didn't define their destructor as virtual.
 
 - Was failing to recognize certain commands
-We needed to configure it properly in main, by allocating and adding it to the command prompt BEFORE calling run on it.
+  We needed to configure it properly in main, by allocating and adding it to the command prompt BEFORE calling run on it.
 
-- Copy and rename were not working properly with image and video files. 
-It turned out to be an issue with the clone method. We were calling write to a new image file with the contents of read from the image file, however, it requires the size, so we push_back-ed the size into the vector before feeding it to the new image file.
+- Copy and rename were not working properly with image and video files.
+  It turned out to be an issue with the clone method. We were calling write to a new image file with the contents of read from the image file, however, it requires the size, so we push_back-ed the size into the vector before feeding it to the new image file.
 
 - Failing to pass certain tests regarding display commands
-We used open file to retrieve access to the pointer, but we never closed them (resolved by using delete)
+  We used open file to retrieve access to the pointer, but we never closed them (resolved by using delete)
 
 - Build warnings in CatCommand execute function
-We were missing several return values for certain cases. To fix this, I added missing return statements. 
+  We were missing several return values for certain cases. To fix this, I added missing return statements.
 
 - Build warnings in TouchCommand execute function
-We were missing return pathways for different cases. To fix this, I added missing return statements for certain cases. 
+  We were missing return pathways for different cases. To fix this, I added missing return statements for certain cases.
 
 - Memory leak in CopyCommand
-In an edge case of CopyCommand where the newFile wasn't able to be properly added to the system, there was a memory leak where newFile wasn't being deleted. Adding conditional logic to deallocate the newFile memory fixed this.
+  In an edge case of CopyCommand where the newFile wasn't able to be properly added to the system, there was a memory leak where newFile wasn't being deleted. Adding conditional logic to deallocate the newFile memory fixed this.
+
 
 **Test for the Whole Lab:**
 Test 1: create file and write to the file without saving
@@ -582,23 +583,23 @@ because file3.img has already been created and written
 
 **Extra Credit (Video File):**
 - The VideoFile was implemented as a composition of image files. It inherited the AbstractFile interface to be able to interact with the other commands without much changing of other classes.
-  - Implementation of functions:
-    - getSize
-      - now returns how many frames there are in the video
-    - getName
-      - returns the name of file(same functionality)
-    - write
-      - each line in write is processed as an image file, for each line (if valid input), an image file is created and added to the vector of image files.
-    - append
-      - adds a single frame to the video, process is described in write
-    - read
-      - returns all characters in order of the file by concatenating the outputs of read from each of the image files.
-    - accept
-      - same functionality as others
-    - clone
-      - creates a new video file and iterates through each of the frames/image files to append to the new file.
-    - readFrames
-      - returns the vector containing the frames (image files) in the video, used for formatted printing. 
+    - Implementation of functions:
+        - getSize
+            - now returns how many frames there are in the video
+        - getName
+            - returns the name of file(same functionality)
+        - write
+            - each line in write is processed as an image file, for each line (if valid input), an image file is created and added to the vector of image files.
+        - append
+            - adds a single frame to the video, process is described in write
+        - read
+            - returns all characters in order of the file by concatenating the outputs of read from each of the image files.
+        - accept
+            - same functionality as others
+        - clone
+            - creates a new video file and iterates through each of the frames/image files to append to the new file.
+        - readFrames
+            - returns the vector containing the frames (image files) in the video, used for formatted printing.
 
 **TESTING for extra credit:**
 Test 1:
@@ -630,7 +631,7 @@ XX
 
 
 
-Video is created, saved and displayed as expected  
+Video is created, saved and displayed as expected
 
 Test 2:
 Password, Appending, Cloning, Removing:
@@ -707,7 +708,7 @@ X X
 
 
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
-$ 
+$
 
 The combined command touch+cat+ds works properly for the video files as it creates the file, write to the file and automatically display the file
 
@@ -771,6 +772,6 @@ Enter password:
 1234
 Password Incorrect!
 Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
-$ 
+$
 
 This test shows the password protected video file won't be sucessfully written if the password entered is incorrect
