@@ -44,6 +44,7 @@ int DisplayCommand::execute(std::string input) {
             cout<<character;
         }
         cout<<endl;
+        //don't forget to close the file
         system->closeFile(file);
         return success;
     }

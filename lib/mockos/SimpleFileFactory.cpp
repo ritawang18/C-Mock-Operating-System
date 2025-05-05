@@ -16,7 +16,7 @@ AbstractFile* SimpleFileFactory::createFile(std::string name) {
     if (name.length() <= expected_name_length) {
         return file;
     }
-
+    //create new files of different types according to the filename extension
     if (name.substr(name.length()-4, expected_name_length) == ".txt") {
         file = new TextFile(name);
     }

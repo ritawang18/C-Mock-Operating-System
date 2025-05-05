@@ -22,5 +22,4 @@ public:
     //video-specific
     ~VideoFile() override;
     std::vector<ImageFile *> readFrames();
-    //may need more...
 };

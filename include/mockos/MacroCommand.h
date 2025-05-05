@@ -21,5 +21,4 @@ private:
     std::vector<AbstractCommand *> commands;
     AbstractParsingStrategy * strategy;
     AbstractFileSystem * system;
-    //AbstractFileSystem * system;
 };

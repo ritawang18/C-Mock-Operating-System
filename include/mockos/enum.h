@@ -1,6 +1,6 @@
 //
 // Created by Rita王译萱 on 4/16/25.
-// This is the file that holds all the enum values for studio 16-21
+// This is the file that holds all the enum values for studio 16-21 and lab5
 //
 
 #ifndef ENUM_H
@@ -73,6 +73,7 @@ enum Copy_command {
 
 enum macro_command {
     parse_error=107,
+    combined_command_num=3,
 };
 
 #endif //ENUM_H

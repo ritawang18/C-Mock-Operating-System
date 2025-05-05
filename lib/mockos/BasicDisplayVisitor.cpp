@@ -10,7 +10,7 @@
 
 using namespace std;
 
-
+//print out the test file in formatted way
 void BasicDisplayVisitor::visit_TextFile(TextFile* file) {
     for (auto & element : file->read()) {
         cout<<element;
@@ -18,6 +18,7 @@ void BasicDisplayVisitor::visit_TextFile(TextFile* file) {
     cout<<endl;
 }
 
+//print out the image file in formatted way
 void BasicDisplayVisitor::visit_ImageFile(ImageFile* file) {
     vector<char> contents = file->read();
     /*
@@ -40,6 +41,7 @@ void BasicDisplayVisitor::visit_VideoFile(VideoFile* file) {
     auto frames = file->readFrames();
     BasicDisplayVisitor visitor;
     for (auto frame : frames) {
+        //accept the visitor for each frame of the video file
         frame->accept(&visitor);
         cout<<endl<<endl<<endl;;
     }

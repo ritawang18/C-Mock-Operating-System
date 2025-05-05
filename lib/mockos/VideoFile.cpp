@@ -97,6 +97,7 @@ void VideoFile::accept(AbstractFileVisitor* visitor) {
     visitor->visit_VideoFile(this);
 }
 
+//clone the video file
 AbstractFile * VideoFile::clone(string name) {
     name+=".mp4";
     AbstractFile *file = new VideoFile(name);

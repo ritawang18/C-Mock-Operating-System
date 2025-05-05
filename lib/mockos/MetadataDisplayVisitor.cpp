@@ -10,7 +10,7 @@
 
 using namespace std;
 
-
+//display the file name, type and size
 void MetadataDisplayVisitor::visit_TextFile(TextFile* file) {
     cout<<file->getName();
     cout<<" text ";

@@ -18,10 +18,12 @@ MacroCommand::MacroCommand(AbstractFileSystem* system): system(system) {
 }
 
 int MacroCommand::execute(std::string input) {
+    //parse the input string to a vector<string> of strategies
     vector<string> parseresult=strategy->parse(input);
 
     int result;
     for (int i=0;i<commands.size();i++) {
+        //iterate through each command and execute the command
         result=commands[i]->execute(parseresult[i]);
         if (result!=success) {
             return parse_error;

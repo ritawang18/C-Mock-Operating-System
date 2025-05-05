@@ -37,14 +37,16 @@ int CopyCommand::execute(std::string input) {
     //call clone to clone to the new file/proxy
     AbstractFile* newfile=file->clone(copyname);
 
-    //copy not created when the newfile is a nullptr?
+    //copy not created when the newfile is a nullptr
     if (newfile == nullptr) {
         system->closeFile(file);
         return copy_not_created;
     }
+
     int result;
     result=system->addFile(newfile->getName(),newfile);
     system->closeFile(file);
+    //return the non-zero enum value when the file failed to be added to the systems
     return result;
 
 }

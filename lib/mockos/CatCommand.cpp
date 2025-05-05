@@ -41,6 +41,7 @@ int CatCommand::execute(std::string input) {
         string data;
         while (true) {
             getline(cin, data);
+            //stop reading in new line when the user enter ":wq or "q"
             if (data == ":wq" || data == ":q") {
                 break;
             }
@@ -48,32 +49,37 @@ int CatCommand::execute(std::string input) {
             if (data!="" && newdata.size()>0) {
                 newdata.push_back('\n');
             }
+            //push back each new word entered
             for (auto character: data) {
                 newdata.push_back(character);
             }
         }
         if (data == ":wq") {
+            //append new content to the file
             int result=file->append(newdata);
             system->closeFile(file);
             return result;
         }
         if (data == ":q") {
+            //close the file without appending
             system->closeFile(file);
             return success;
         }
     }
 
+    //if the user just want to write or rewrite to the file but not append
     else if (command.empty()) {
         AbstractFile * file = system->openFile(name);
 
         if (file ==nullptr) {
             return file_doesnot_exist;
         }
-        vector<char> newdata; //so idk if this is gonna be a problem if it like destroys itself...
+        vector<char> newdata;
         cout<<"input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving"<<endl;
         string data;
         while (true) {
             getline(cin, data);
+            //stop reading in new line when the user enter ":wq or "q"
             if (data == ":wq" || data == ":q") {
                 break;
             }
@@ -86,11 +92,13 @@ int CatCommand::execute(std::string input) {
             }
         }
         if (data == ":wq") {
+            //call write to directly write to the file
             file->write(newdata);
             system->closeFile(file);
             return success;
         }
         if (data == ":q") {
+            //quit without writting to the file
             system->closeFile(file);
             return success;
         }
@@ -99,14 +107,9 @@ int CatCommand::execute(std::string input) {
     else {
         return command_not_exist;
     }
-    /*
-    else {
-        cout<<"File unable to be created."<<endl;
-        return file_creation_failed;
-    }
-    */ //probably not neccesary but here incase we need it again...
 }
 
+//display info for cat
 void CatCommand::displayInfo() {
     cout<< "cat allows you to append to or overwrite a file, Usage: cat <filename> [-a]"<<endl;
 }

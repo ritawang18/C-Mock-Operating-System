@@ -29,6 +29,7 @@ int CommandPrompt::addCommand(std::string name, AbstractCommand* newcommand) {
 }
 
 void CommandPrompt::listCommands() {
+    //prints out the list of commands
     for (auto aCommand: commands) {
         cout<<aCommand.first<<endl;
     }
@@ -49,22 +50,26 @@ int CommandPrompt::run() {
             return quit;
         }
         else if (input == "help") {
+            //print the list of commands when the use enters "help"
             this->listCommands();
         }
         else {
             bool oneword = true;
             for (char c: input) {
+                //check if the user only entered one command prompt
                 if (c == ' ') {
                     oneword = false;
                 }
             }
 
             bool commandFound = false;
+            //if the user only entered one command prompt
             if (oneword) {
                 for (auto aCommand: commands) {
                     if (aCommand.first == input) {
                         int returnValue = aCommand.second->execute("");
                         commandFound = true;
+                        //if the command failed to execute
                         if (returnValue != success) {
                             cout<<"Command failed."<<endl;
                         }
@@ -75,6 +80,7 @@ int CommandPrompt::run() {
                 }
             }
             else {
+                //readin the second part of the command
                 istringstream iss(input);
                 string first;
                 string second;
@@ -86,6 +92,7 @@ int CommandPrompt::run() {
                     iss>>second;
                     for (auto aCommand: commands) {
                         if (aCommand.first == second) {
+                            //display the info of the second command
                             aCommand.second->displayInfo();
                             commandFound = true;
                         }
@@ -95,11 +102,13 @@ int CommandPrompt::run() {
                     }
                 }
                 else {
+                    //get the second part of the command
                     size_t pos = input.find(' ');
                     string remaining=input.substr(pos+1);
                     commandFound = false;
                     for (auto aCommand: commands) {
                         if (aCommand.first == first) {
+                            //call execute on the second part of the command
                             int returnValue = aCommand.second->execute(remaining);
                             if (returnValue != success) {
                                 cout<<"Command failed."<<endl;
@@ -117,6 +126,7 @@ int CommandPrompt::run() {
     }
 }
 
+//destroy all commands in the commandprompt
 CommandPrompt::~CommandPrompt() {
     for (auto aCommand: commands) {
         delete aCommand.second;

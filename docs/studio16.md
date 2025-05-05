@@ -1,6 +1,6 @@
 # Studio 16
 1. Rita Wang, Travis Kuo, Koji Wong
-2. create a base class that contains only pure virtual functions
+2. We create an interface by creating a base class that contains only pure virtual functions
 3.
    a. This is interface inheritance because AbstractFile class does not implement any of the methods
    b. It should be private by the design principle of encapsulation, implementation and details should be hidden and contained within the class

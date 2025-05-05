@@ -24,6 +24,7 @@ int TouchCommand::execute(std::string input) {
     AbstractFile* file = factory->createFile(name);
     if (command.empty()) {
         if (file != nullptr) {
+            //if file failed to be added to the file system
             int returnValue = system->addFile(name, file);
             if (returnValue != success ) {
                 delete file;
@@ -33,17 +34,14 @@ int TouchCommand::execute(std::string input) {
             return success;
         }
     }
-    /*
-    else {
-        cout<<"File unable to be created."<<endl;
-        return file_creation_failed;
-    }
-    */ //probably not neccesary but here incase we need it again...
+
+    //if the file is password protected
     else if (command == "-p") {
         cout<<"What is the password?"<<endl;
         string pwd;
         getline(cin,pwd);
-        PasswordProxy *proxy= new PasswordProxy(file,pwd); //MIGHT THROW ERROR BC DEREFERENCING DELETED OBJECT
+        //dynamically create a proxy for the file
+        PasswordProxy *proxy= new PasswordProxy(file,pwd);
         return system->addFile(name, proxy);
     }
 

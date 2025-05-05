@@ -35,6 +35,7 @@ vector<char> TextFile::read() {
     return content;
 }
 
+//accept a visitor for the file
 void TextFile::accept(AbstractFileVisitor* visitor) {
     visitor->visit_TextFile(this);
 }
@@ -42,6 +43,7 @@ void TextFile::accept(AbstractFileVisitor* visitor) {
 
 AbstractFile * TextFile::clone(std::string name) {
     name+=".txt";
+    //dynamically create a new file and copy the file content
     AbstractFile *file = new TextFile(name);
     file->write(this->read());
     return file;

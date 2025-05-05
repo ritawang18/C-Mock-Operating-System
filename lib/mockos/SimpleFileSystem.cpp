@@ -14,11 +14,12 @@
 
 using namespace std;
 
-
+//add a file to the system
 int SimpleFileSystem::addFile(std::string name, AbstractFile * file) {
     if (file == nullptr) {
         return null_file_pointer;
     }
+    //iterate through the files vector to check if the file already exist
     for (auto & element: files) {
         if (element.first == name) {
             return file_already_exist_in_system;
@@ -29,10 +30,10 @@ int SimpleFileSystem::addFile(std::string name, AbstractFile * file) {
 }
 
 
-
-
+//delete the file from the system
 int SimpleFileSystem::deleteFile(std::string name) {
     bool notExists = true;
+    //iterate through the files vector to see if the file to be deleted already exist
     for (auto & element: files) {
         if (element.first == name) {
             notExists = false;
@@ -43,6 +44,7 @@ int SimpleFileSystem::deleteFile(std::string name) {
     }
 
     bool open = false;
+    //if the file is opened but not closed
     for (auto & element : openFiles) {
         if (element == files[name]) {
             open = true;
@@ -59,6 +61,7 @@ int SimpleFileSystem::deleteFile(std::string name) {
     return success;
 }
 
+//open the file, this returns the pointer to the file
 AbstractFile * SimpleFileSystem::openFile(std::string name) {
     bool notExists = true;
     for (auto & element: files) {
@@ -76,13 +79,16 @@ AbstractFile * SimpleFileSystem::openFile(std::string name) {
         }
     }
 
+    //inser the file to the vector of opened files
     openFiles.insert(files[name]);
     return files[name];
 }
 
+//close the file
 int SimpleFileSystem::closeFile(AbstractFile * file) {
     for (auto & element : openFiles) {
         if (element == file) {
+            //remove the fle from the vector of opened files
             openFiles.erase(file);
             return success;
         }

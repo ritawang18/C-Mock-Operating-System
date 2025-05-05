@@ -7,6 +7,7 @@
 
 using namespace std;
 
+//convert the string of commands to a vector string
 std::vector<std::string> RenameParsingStrategy::parse(std::string input) {
     std::vector<std::string> output;
     output.push_back(input);
