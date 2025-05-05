@@ -43,12 +43,32 @@ Exit Codes:
 
 
 Errors encountered:
-1. Exception=EXC_BAD_ACCESS(code=1,address=0x0)
-
+- Exception=EXC_BAD_ACCESS(code=1,address=0x0)
 We got this error when running the combined command touch+cat+ds. We got his error because we didn't set an AbstractParsingStrategy for the combined MacroCommand.
-The error is fixed when we dynamically created a ouchCatDsParsingStrategy and set it as the strategy for the combined Macrocommand
+The error is fixed when we dynamically created a TouchCatDsParsingStrategy and set it as the strategy for the combined Macrocommand
 
-2. 
+- Exception=EXC_BAD_ACCESS(code=1,address=0x0)
+Got this error when trying to use copy to move a subset of a vector into a new input vector. It was throwing an exception because we were trying to use the beginning iterator, but no space was allocated yet. Instead we used a back inserter.
+
+- Saying "Command Not Found" everytime we used a password proxy
+Had to due with using getline() and cin...
+the command prompt was running getline() without user input because there was a new line character still in the stream so this was solved by using cin.ignore()
+
+- Files and commands weren't being deleted properly, memory leaks everywhere...
+We forgot to create the destructors for like every class, we solved this by deallocating files and commands in the destructors of the classes that hold them, for example, the file system calls delete on its files and command prompt calls delete on the commands.
+Also, videofile destructor calls delete on its image files.
+Another reason is that some base classes didn't define their destructor as virtual.
+
+- Was failing to recognize certain commands
+We needed to configure it properly in main, by allocating and adding it to the command prompt BEFORE calling run on it.
+
+- Copy and rename were not working properly with image and video files. 
+It turned out to be an issue with the clone method. We were calling write to a new image file with the contents of read from the image file, however, it requires the size, so we push_back-ed the size into the vector before feeding it to the new image file.
+
+- Failing to pass certain tests regarding display commands
+We used open file to retrieve access to the pointer, but we never closed them (resolved by using delete)
+
+
 
 
 
@@ -479,4 +499,81 @@ Extra Credit (Video File):
     - readFrames
       - returns the vector containing the frames (image files) in the video, used for formatted printing. 
 
-Testing:
+TESTING:
+Creating, Writing:
+$ touch+cat+ds video.mp4
+input data to be written to the file. Enter :wq to save and quit, enter :q to quit without saving
+XXXX2
+XXX 2
+X XX2
+XXX2
+:wq
+XX
+XX
+
+
+
+XX
+X
+
+
+
+X
+XX
+
+
+
+X
+XX
+
+
+
+Video is created, saved and displayed as expected  
+
+
+Password, Appending, Cloning, Removing:
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ touch vp.mp4 -p
+What is the password?
+lol
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ cat vp.mp4 -a
+Enter password:
+lol
+
+input data to be appended to the file. Enter :wq to save and quit, enter :q to quit without saving
+XXXX XXXX3
+:wq
+Enter password:
+lol
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ ds vp.mp4
+Enter password:
+lol
+XXX
+X X
+XXX
+
+
+
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ rn vp.mp4 video
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ ls
+video.mp4            
+Enter a command, q to quit, help for a list of commands, or help followed by a command name for more information about that command.
+$ ds video.mp4
+Enter password:
+lol
+XXX
+X X
+XXX
+
+Password prompt works as intended in touch-ing, appending, and renamed (copy + remove), still displaying its one frame video (a donut)
+
+
+
+
+
+
+
